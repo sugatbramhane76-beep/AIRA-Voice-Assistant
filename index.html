@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#020914">
-<title>AIRA  | Advanced AI Assistant</title>
+<meta name="description" content="AIRA - Intelligent multilingual voice assistant">
+<title>AIRA | Advanced AI Assistant</title>
 
 <style>
 :root{
@@ -25,18 +26,12 @@ body{
  min-height:100vh;padding:18px;color:var(--text);
  font-family:"Segoe UI","Nirmala UI",Mangal,Arial,sans-serif;
  display:flex;flex-direction:column;align-items:center;
- background:
- radial-gradient(ellipse at 50% 35%,rgba(0,145,255,.25),transparent 45%),
- linear-gradient(135deg,#01040b,#06172a,#020812);
+ background:radial-gradient(ellipse at 50% 35%,rgba(0,145,255,.25),transparent 45%),linear-gradient(135deg,#01040b,#06172a,#020812);
 }
-body::before{
+body:before{
  content:"";position:fixed;inset:0;z-index:-1;
- background-image:
- linear-gradient(rgba(0,190,255,.05) 1px,transparent 1px),
- linear-gradient(90deg,rgba(0,190,255,.05) 1px,transparent 1px);
- background-size:40px 40px;
- animation:grid 20s linear infinite;
- pointer-events:none;
+ background-image:linear-gradient(rgba(0,190,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,190,255,.05) 1px,transparent 1px);
+ background-size:40px 40px;animation:grid 20s linear infinite;
 }
 @keyframes grid{to{background-position:40px 40px}}
 .scanline{
@@ -46,7 +41,6 @@ body::before{
  animation:scan 7s linear infinite;
 }
 @keyframes scan{to{top:110%}}
-
 header{text-align:center;width:100%;margin-bottom:18px}
 .brand{color:var(--cyan);font-size:.7rem;letter-spacing:5px;margin:10px}
 .reactor{
@@ -57,16 +51,14 @@ header{text-align:center;width:100%;margin-bottom:18px}
  box-shadow:0 0 15px var(--cyan),0 0 45px rgba(0,190,255,.6);
  animation:glow 3s infinite alternate;
 }
-.reactor::before{
+.reactor:before{
  content:"";position:absolute;inset:-12px;border-radius:50%;
  border:2px solid transparent;border-top-color:var(--cyan);
- border-bottom-color:var(--blue);
- animation:rotate 5s linear infinite;
+ border-bottom-color:var(--blue);animation:rotate 5s linear infinite;
 }
-.reactor::after{
+.reactor:after{
  content:"";position:absolute;inset:-22px;border-radius:50%;
- border:1px dashed var(--cyan);
- animation:rotate 12s linear infinite reverse;
+ border:1px dashed var(--cyan);animation:rotate 12s linear infinite reverse;
 }
 .core{
  width:30px;height:30px;background:#fff;border-radius:50%;
@@ -77,7 +69,6 @@ header{text-align:center;width:100%;margin-bottom:18px}
 .reactor.listen{box-shadow:0 0 30px var(--cyan),0 0 90px var(--blue)}
 .reactor.talk{animation:talk .3s infinite alternate}
 @keyframes talk{to{transform:scale(1.1)}}
-
 h1{
  font-family:Impact,Arial,sans-serif;font-size:3.2rem;
  letter-spacing:.45em;padding-left:.45em;
@@ -89,8 +80,7 @@ h1{
  display:flex;justify-content:center;flex-wrap:wrap;
  gap:20px;margin:17px;color:var(--dim);font-size:.7rem;
 }
-.system-info span::before{content:"● ";color:var(--green)}
-
+.system-info span:before{content:"● ";color:var(--green)}
 .dashboard{
  width:100%;max-width:1250px;
  display:grid;grid-template-columns:190px minmax(0,1fr) 210px;gap:12px;
@@ -115,12 +105,11 @@ h1{
  font-size:.8rem;letter-spacing:2px;position:relative;
  box-shadow:0 0 20px rgba(0,190,255,.4);
 }
-.mini-reactor::before{
+.mini-reactor:before{
  content:"";position:absolute;inset:8px;
  border:1px dashed var(--cyan);border-radius:50%;
  animation:rotate 8s linear infinite;
 }
-
 main{
  height:65vh;min-height:480px;display:flex;flex-direction:column;
  min-width:0;background:var(--panel);
@@ -201,8 +190,7 @@ select option{background:#06172a;color:white}
  .side-panel{display:none}
 }
 @media(max-width:600px){
- body{padding:10px}
- h1{font-size:2.2rem}
+ body{padding:10px}h1{font-size:2.2rem}
  .reactor{width:95px;height:95px}
  main{height:65vh;min-height:440px}
  form{flex-wrap:wrap}
@@ -249,10 +237,8 @@ select option{background:#06172a;color:white}
   <span>◈ AIRA COMMAND CENTRE</span>
   <span class="online">● ONLINE</span>
  </div>
-
  <div id="log" aria-live="polite"></div>
  <div class="chips" id="chips"></div>
-
  <form id="form">
   <button type="button" class="mic" id="mic">🎤 MIC</button>
   <input id="input" placeholder="Speak or type a command..." autocomplete="off">
@@ -269,7 +255,9 @@ select option{background:#06172a;color:white}
  <div class="hud-item"><p class="hud-label">COMMAND STATUS</p><p class="hud-value warning" id="commandState">WAITING</p></div>
  <div class="hud-item"><p class="hud-label">WAKE PHRASE</p><p class="hud-value active">HEY AIRA<br>हे आयरा</p></div>
  <div class="hud-item"><p class="hud-label">NOTES SAVED</p><p class="hud-value" id="noteCount">0</p></div>
+ <div class="hud-item"><p class="hud-label">LAST INTENT</p><p class="hud-value" id="intentState">NONE</p></div>
 </aside>
+
 </div>
 
 <div class="controls">
@@ -288,9 +276,7 @@ select option{background:#06172a;color:white}
 <div class="settings">
  <div class="setting">
   <label>◈ VOICE SELECTION</label>
-  <select id="voiceSelect">
-   <option value="auto">Automatic best voice</option>
-  </select>
+  <select id="voiceSelect"><option value="auto">Automatic best voice</option></select>
  </div>
  <div class="setting">
   <label>◈ SPEECH SPEED: <span id="rateValue">0.95</span></label>
@@ -326,13 +312,30 @@ select option{background:#06172a;color:white}
 <script>
 "use strict";
 
+/* ======================================
+   AIRA CORE
+====================================== */
+
 const $=id=>document.getElementById(id);
-const log=$("log"),input=$("input"),eye=$("eye");
+
+const log=$("log");
+const input=$("input");
+const eye=$("eye");
+const commandState=$("commandState");
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
-const CODES={en:"en-IN",hi:"hi-IN",mr:"mr-IN"};
+const CODES={
+ en:"en-IN",
+ hi:"hi-IN",
+ mr:"mr-IN"
+};
+
 const LANG_NAMES={
- auto:"AUTO",en:"ENGLISH",hi:"हिंदी",mr:"मराठी"
+ auto:"AUTO",
+ en:"ENGLISH",
+ hi:"हिंदी",
+ mr:"मराठी"
 };
 
 let userLang="auto";
@@ -341,6 +344,7 @@ let voiceEnabled=true;
 let speaking=false;
 let listening=false;
 let shouldListen=false;
+let wakeMode=false;
 let armed=false;
 let starting=false;
 let recognition=null;
@@ -349,13 +353,18 @@ let interimMessage=null;
 let restartTimer=null;
 let armTimer=null;
 let currentTimer=null;
+let reminderTimer=null;
+let lastIntent="NONE";
+let lastQuery="";
+let pendingSearch=false;
 let micBusy=false;
+let lastCommand="";
 
 const STORAGE={
  get(key,fallback=null){
   try{
-   const v=localStorage.getItem("aira_"+key);
-   return v===null?fallback:JSON.parse(v);
+   const value=localStorage.getItem("aira_"+key);
+   return value===null?fallback:JSON.parse(value);
   }catch(e){return fallback}
  },
  set(key,value){
@@ -370,12 +379,19 @@ let memory={
  preferences:STORAGE.get("preferences",{})
 };
 
-function setStatus(s){$("status").textContent=s}
+function setStatus(text){
+ $("status").textContent=text;
+}
+
+function setIntent(text){
+ lastIntent=text.toUpperCase();
+ $("intentState").textContent=lastIntent;
+}
 
 function addMessage(message,type="bot"){
  const el=document.createElement("div");
  el.className="msg "+type;
- el.textContent=message;
+ el.textContent=String(message);
  log.appendChild(el);
  log.scrollTop=log.scrollHeight;
  return el;
@@ -388,33 +404,42 @@ function clearInterim(){
  }
 }
 
-/* CLOCK */
+/* ======================================
+   CLOCK
+====================================== */
 
 function updateClock(){
- const n=new Date();
- $("clock").textContent=n.toLocaleTimeString("en-IN");
- $("date").textContent=n.toLocaleDateString("en-IN",{
+ const now=new Date();
+ $("clock").textContent=now.toLocaleTimeString("en-IN");
+ $("date").textContent=now.toLocaleDateString("en-IN",{
   day:"2-digit",month:"short",year:"numeric"
  });
 }
+
 updateClock();
 setInterval(updateClock,1000);
 
-/* VOICE ENGINE */
+/* ======================================
+   VOICE ENGINE
+====================================== */
 
 function loadVoices(){
  if(!window.speechSynthesis)return;
+
  voices=speechSynthesis.getVoices();
+
  const select=$("voiceSelect");
  const previous=select.value;
+
  select.innerHTML='<option value="auto">Automatic best voice</option>';
 
- voices.forEach((v,i)=>{
-  const o=document.createElement("option");
-  o.value=String(i);
-  o.textContent=v.name+" ("+v.lang+")";
-  select.appendChild(o);
+ voices.forEach((voice,index)=>{
+  const option=document.createElement("option");
+  option.value=String(index);
+  option.textContent=voice.name+" ("+voice.lang+")";
+  select.appendChild(option);
  });
+
  if([...select.options].some(o=>o.value===previous)){
   select.value=previous;
  }
@@ -427,6 +452,7 @@ if(window.speechSynthesis){
 
 function chooseVoice(lang){
  const selected=$("voiceSelect").value;
+
  if(selected!=="auto"&&voices[Number(selected)]){
   return voices[Number(selected)];
  }
@@ -441,17 +467,21 @@ function chooseVoice(lang){
   const matching=voices.filter(v=>
    v.lang.toLowerCase().replace("_","-").startsWith(prefix.toLowerCase())
   );
+
   if(matching.length){
    return matching.find(v=>
     /heera|neerja|zira|samantha|female|veena|google/i.test(v.name)
    )||matching[0];
   }
  }
+
  return null;
 }
 
 function stopVoice(){
- if(window.speechSynthesis)speechSynthesis.cancel();
+ if(window.speechSynthesis){
+  speechSynthesis.cancel();
+ }
  speaking=false;
  eye.classList.remove("talk");
  $("voiceState").textContent="READY";
@@ -462,10 +492,13 @@ function speak(message,lang=replyLang){
 
  stopVoice();
 
- const utterance=new SpeechSynthesisUtterance(message);
+ const utterance=new SpeechSynthesisUtterance(String(message));
  const selected=chooseVoice(lang);
+
  utterance.lang=selected?selected.lang:CODES[lang]||"en-IN";
+
  if(selected)utterance.voice=selected;
+
  utterance.rate=Number($("rate").value);
  utterance.pitch=Number($("pitch").value);
  utterance.volume=Number($("volume").value);
@@ -475,6 +508,7 @@ function speak(message,lang=replyLang){
   $("voiceState").textContent="SPEAKING";
   eye.classList.add("talk");
   setStatus("AIRA SPEAKING...");
+
   if(recognition&&listening){
    try{recognition.stop()}catch(e){}
   }
@@ -487,58 +521,80 @@ function speak(message,lang=replyLang){
   speaking=false;
   $("voiceState").textContent="READY";
   eye.classList.remove("talk");
-  if(shouldListen) scheduleRestart();
+
+  if(shouldListen)scheduleRestart();
  }
+
  speechSynthesis.speak(utterance);
 }
 
-/* LANGUAGE */
+/* ======================================
+   LANGUAGE ENGINE
+====================================== */
 
 function detectLanguage(text){
  if(/[\u0900-\u097F]/.test(text)){
-  if(/आहे|आहात|आहेस|काय|मला|कोण|किती|मध्ये|तुम्ही|करा|सांग|उघडा|माझे|झाले|नाही/.test(text)){
+  if(/आहे|आहात|आहेस|काय|मला|कोण|किती|मध्ये|तुम्ही|करा|सांग|उघडा|माझे|झाले|नाही|होते|करतो|करते|माझ्या|तुमचा/.test(text)){
    return "mr";
   }
   return "hi";
  }
- if(/\b(kya|hai|kaise|batao|kholo|karo|mujhe|aap|tum|mera)\b/i.test(text))return "hi";
- if(/\b(kay|aahe|aahes|mala|sanga|kiti|ughad|majhe)\b/i.test(text))return "mr";
+
+ if(/\b(kya|hai|kaise|batao|kholo|karo|mujhe|aap|tum|mera|kaun|kyun|kab|kahan)\b/i.test(text))return "hi";
+
+ if(/\b(kay|aahe|aahes|mala|sanga|kiti|ughad|majhe|tumhi|kuthe|kon|kaay|nahi)\b/i.test(text))return "mr";
+
  return "en";
 }
 
 function setLanguage(lang){
  userLang=lang;
- document.querySelectorAll(".lang").forEach(b=>{
-  b.classList.toggle("sel",b.dataset.l===lang);
+
+ document.querySelectorAll(".lang").forEach(button=>{
+  button.classList.toggle("sel",button.dataset.l===lang);
  });
+
  $("langState").textContent=LANG_NAMES[lang];
+
  if(recognition&&shouldListen){
   try{recognition.stop()}catch(e){}
  }
 }
 
-function activeRecognitionLanguage(){
+function getRecognitionLanguage(){
  return userLang==="auto"?"en":userLang;
 }
 
 function response(en,hi,mr){
- return {en,hi,mr}[replyLang]||en;
+ const messages={en,hi,mr};
+ let result=messages[replyLang]||en;
+
+ const style=$("responseStyle").value;
+
+ if(style==="short"&&replyLang==="en"){
+  result=result.split(/[.!?]/)[0]+".";
+ }
+
+ return result;
 }
 
 function normalize(text){
  return text.toLowerCase()
   .replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d))
-  .replace(/[^\p{L}\p{M}\p{N}\s+\-*/%().]/gu," ")
-  .replace(/\s+/g," ").trim();
+  .replace(/[^\p{L}\p{M}\p{N}\s+\-*/%().?]/gu," ")
+  .replace(/\s+/g," ")
+  .trim();
 }
 
-/* WEBSITE DATABASE */
+/* ======================================
+   SMART WEBSITE DATABASE
+====================================== */
 
 const SITES={
- youtube:"https://youtube.com",
+ youtube:"https://www.youtube.com",
  whatsapp:"https://web.whatsapp.com",
- instagram:"https://instagram.com",
- facebook:"https://facebook.com",
+ instagram:"https://www.instagram.com",
+ facebook:"https://www.facebook.com",
  github:"https://github.com",
  chatgpt:"https://chatgpt.com",
  gmail:"https://mail.google.com",
@@ -560,114 +616,197 @@ const SITES={
  stackoverflow:"https://stackoverflow.com",
  figma:"https://figma.com",
  zoom:"https://zoom.us",
- meet:"https://meet.google.com"
+ meet:"https://meet.google.com",
+ gemini:"https://gemini.google.com",
+ perplexity:"https://www.perplexity.ai",
+ codepen:"https://codepen.io",
+ udemy:"https://udemy.com",
+ coursera:"https://coursera.org"
 };
 
 const ALIASES={
- youtube:["यूट्यूब","युट्यूब"],
+ youtube:["यूट्यूब","युट्यूब","youtube"],
  whatsapp:["व्हाट्सएप","व्हॉट्सअॅप"],
  instagram:["इंस्टाग्राम","इन्स्टाग्राम"],
  facebook:["फेसबुक"],
  chatgpt:["चैटजीपीटी","चॅटजीपीटी"],
  google:["गूगल","गुगल"],
- maps:["नकाशा","नक्शा"]
+ maps:["नकाशा","नक्शा","मैप"],
+ github:["गिटहब"],
+ gmail:["जीमेल"],
+ spotify:["स्पॉटिफाय"],
+ linkedin:["लिंक्डइन"]
 };
 
 function findSite(q){
  const compact=q.replace(/\s/g,"");
+
  for(const [name,url] of Object.entries(SITES)){
   if(compact.includes(name))return {name,url};
-  if((ALIASES[name]||[]).some(a=>compact.includes(a.replace(/\s/g,"")))){
+
+  if((ALIASES[name]||[]).some(alias=>
+   compact.includes(alias.replace(/\s/g,""))
+  )){
    return {name,url};
   }
  }
+
  return null;
 }
 
 function openUrl(url,label){
- const win=window.open(url,"_blank","noopener,noreferrer");
+ const win=window.open(url,"_blank");
+
  if(!win){
-  addMessage("Popup blocked. Open this URL: "+url,"bot");
+  addMessage("Popup blocked. Open this URL:\n"+url,"bot");
  }
+
  setStatus("OPENING "+label.toUpperCase());
 }
 
-/* SAFE CALCULATOR */
+function searchWeb(query){
+ lastQuery=query;
+ setIntent("WEB SEARCH");
+ openUrl(
+  "https://www.google.com/search?q="+encodeURIComponent(query),
+  "Google search"
+ );
+}
+
+function searchYouTube(query){
+ lastQuery=query;
+ setIntent("YOUTUBE SEARCH");
+ openUrl(
+  "https://www.youtube.com/results?search_query="+encodeURIComponent(query),
+  "YouTube"
+ );
+}
+
+/* ======================================
+   CALCULATOR
+====================================== */
 
 function calculate(expression){
  const tokens=expression.match(/\d+(?:\.\d+)?|[()+\-*/%]/g);
+
  if(!tokens||tokens.join("")!==expression.replace(/\s/g,"")){
   throw Error("Invalid expression");
  }
+
  let position=0;
 
  function primary(){
   const token=tokens[position++];
+
   if(token==="("){
    const value=addition();
    if(tokens[position++]!==")")throw Error("Bracket error");
    return value;
   }
+
   if(token==="+")return primary();
   if(token==="-")return -primary();
+
   if(!token||!/^\d/.test(token))throw Error("Invalid number");
+
   return Number(token);
  }
 
  function multiplication(){
   let value=primary();
+
   while(["*","/","%"].includes(tokens[position])){
-   const op=tokens[position++];
+   const operator=tokens[position++];
    const right=primary();
-   if((op==="/"||op==="%")&&right===0)throw Error("Division by zero");
-   if(op==="*")value*=right;
-   if(op==="/")value/=right;
-   if(op==="%")value%=right;
+
+   if((operator==="/"||operator==="%")&&right===0){
+    throw Error("Division by zero");
+   }
+
+   if(operator==="*")value*=right;
+   if(operator==="/")value/=right;
+   if(operator==="%")value%=right;
   }
+
   return value;
  }
 
  function addition(){
   let value=multiplication();
+
   while(tokens[position]==="+"||tokens[position]==="-"){
-   const op=tokens[position++];
+   const operator=tokens[position++];
    const right=multiplication();
-   value=op==="+"?value+right:value-right;
+   value=operator==="+"?value+right:value-right;
   }
+
   return value;
  }
 
  const result=addition();
- if(position!==tokens.length||!Number.isFinite(result))throw Error("Invalid calculation");
+
+ if(position!==tokens.length||!Number.isFinite(result)){
+  throw Error("Invalid calculation");
+ }
+
  return Number(result.toFixed(8));
 }
 
-/* MEMORY */
+/* ======================================
+   MEMORY ENGINE
+====================================== */
 
 function saveMemory(){
  STORAGE.set("name",memory.name);
  STORAGE.set("notes",memory.notes);
  STORAGE.set("preferences",memory.preferences);
+
  $("noteCount").textContent=memory.notes.length;
 }
 
-function getNotes(){
- if(!memory.notes.length)return response(
-  "You have no saved notes.",
-  "आपके पास कोई सेव किया हुआ नोट नहीं है।",
-  "तुमच्याकडे सेव केलेल्या नोंदी नाहीत."
- );
- return memory.notes.slice(-10).map((n,i)=>(i+1)+". "+n.text).join("\n");
+function saveNote(note){
+ memory.notes.push({
+  text:note,
+  date:new Date().toLocaleString()
+ });
+
+ saveMemory();
 }
 
-/* TIMERS */
+function getNotes(){
+ if(!memory.notes.length){
+  return response(
+   "You have no saved notes.",
+   "आपके पास कोई सेव किया हुआ नोट नहीं है।",
+   "तुमच्याकडे सेव केलेल्या नोंदी नाहीत."
+  );
+ }
+
+ return memory.notes.slice(-15).map((note,index)=>
+  (index+1)+". "+note.text
+ ).join("\n");
+}
+
+/* ======================================
+   TIMER AND REMINDER ENGINE
+====================================== */
 
 function setTimer(amount,unit){
- const multipliers={seconds:1000,minutes:60000,hours:3600000};
+ const multipliers={
+  seconds:1000,
+  minutes:60000,
+  hours:3600000
+ };
+
  if(!Number.isFinite(amount)||amount<=0||amount>1440){
-  return response("Please choose a valid timer.","कृपया सही टाइमर अवधि चुनें।","कृपया योग्य टायमर वेळ निवडा.");
+  return response(
+   "Please choose a valid timer duration.",
+   "कृपया सही टाइमर अवधि चुनें।",
+   "कृपया योग्य टायमर वेळ निवडा."
+  );
  }
- if(currentTimer)clearTimeout(currentTimer);
+
+ clearTimeout(currentTimer);
 
  currentTimer=setTimeout(()=>{
   const message=response(
@@ -675,11 +814,14 @@ function setTimer(amount,unit){
    "आपका टाइमर पूरा हो गया है।",
    "तुमचा टायमर पूर्ण झाला आहे."
   );
+
   addMessage("⏰ "+message,"bot");
   speak(message,replyLang);
+
   if("Notification" in window&&Notification.permission==="granted"){
    new Notification("AIRA TIMER",{body:message});
   }
+
   currentTimer=null;
  },amount*multipliers[unit]);
 
@@ -690,7 +832,21 @@ function setTimer(amount,unit){
  );
 }
 
-/* KNOWLEDGE */
+async function enableNotifications(){
+ if(!("Notification" in window)){
+  return "Notifications are not supported in this browser.";
+ }
+
+ const permission=await Notification.requestPermission();
+
+ return permission==="granted"
+  ?"Notifications enabled."
+  :"Notification permission was not granted.";
+}
+
+/* ======================================
+   KNOWLEDGE DATABASE
+====================================== */
 
 const KNOWLEDGE=[
  {
@@ -728,15 +884,44 @@ const KNOWLEDGE=[
   en:"Cloud computing provides computing resources such as storage, servers and software over the internet.",
   hi:"क्लाउड कंप्यूटिंग इंटरनेट के माध्यम से स्टोरेज, सर्वर और सॉफ्टवेयर उपलब्ध कराती है।",
   mr:"क्लाउड कम्प्युटिंग इंटरनेटद्वारे स्टोरेज, सर्व्हर आणि सॉफ्टवेअर उपलब्ध करून देते."
+ },
+ {
+  keys:["operating system","what is os"],
+  en:"An operating system manages computer hardware, memory, processes, files and applications. Examples include Windows, Linux and macOS.",
+  hi:"ऑपरेटिंग सिस्टम कंप्यूटर के हार्डवेयर, मेमोरी, फाइल और एप्लिकेशन को मैनेज करता है।",
+  mr:"ऑपरेटिंग सिस्टम संगणकाचे हार्डवेअर, मेमरी, फाइल्स आणि अॅप्लिकेशन्स व्यवस्थापित करते."
+ },
+ {
+  keys:["data structure","what is data structure"],
+  en:"A data structure is a method of organizing and storing data so that it can be accessed and modified efficiently.",
+  hi:"डेटा स्ट्रक्चर डेटा को व्यवस्थित तरीके से स्टोर और मैनेज करने की पद्धति है।",
+  mr:"डेटा स्ट्रक्चर म्हणजे डेटा व्यवस्थित साठवण्याची आणि वापरण्याची पद्धत."
+ },
+ {
+  keys:["algorithm","what is algorithm"],
+  en:"An algorithm is a finite sequence of clear steps used to solve a problem or perform a computation.",
+  hi:"एल्गोरिदम किसी समस्या को हल करने के लिए स्पष्ट चरणों का क्रम है।",
+  mr:"अल्गोरिदम म्हणजे एखादी समस्या सोडवण्यासाठी वापरल्या जाणाऱ्या स्पष्ट पायऱ्यांचा क्रम."
+ },
+ {
+  keys:["internet","what is internet"],
+  en:"The internet is a worldwide network of interconnected computer networks that exchange information using standard protocols.",
+  hi:"इंटरनेट दुनिया भर के कंप्यूटर नेटवर्क का एक विशाल नेटवर्क है।",
+  mr:"इंटरनेट हे जगभरातील संगणक नेटवर्कचे एकमेकांशी जोडलेले जाळे आहे."
  }
 ];
 
 function findKnowledge(q){
- const item=KNOWLEDGE.find(entry=>entry.keys.some(k=>q.includes(k)));
+ const item=KNOWLEDGE.find(entry=>
+  entry.keys.some(key=>q.includes(key))
+ );
+
  return item?item[replyLang]:null;
 }
 
-/* JOKES */
+/* ======================================
+   JOKES
+====================================== */
 
 const JOKES={
  en:[
@@ -754,23 +939,75 @@ const JOKES={
  ]
 };
 
-/* MAIN COMMAND ENGINE */
+/* ======================================
+   SMART INTENT DETECTION
+====================================== */
+
+function detectIntent(q){
+
+ const patterns=[
+  ["GREETING",/^(hello|hi|hey|good morning|good evening|namaste|नमस्ते|नमस्कार|हॅलो|हेलो|हाय)$/],
+  ["TIME",/what time|current time|time now|समय क्या|कितने बजे|वेळ किती|आत्ताची वेळ/],
+  ["DATE",/today.?s date|what is the date|current date|आज की तारीख|आजची तारीख|आज कौन सा दिन/],
+  ["CALCULATE",/calculate|what is \d|solve|गणना|कितना होगा|किती होईल/],
+  ["TIMER",/timer|टाइमर|टायमर/],
+  ["NOTE_SAVE",/save a note|remember this|note this|नोट सेव|लक्षात ठेव|नोंद कर/],
+  ["NOTE_SHOW",/show my notes|read my notes|मेरे नोट्स|माझ्या नोंदी/],
+  ["NOTE_CLEAR",/clear my notes|delete my notes|नोट्स हटाओ|नोंदी हटवा/],
+  ["YOUTUBE",/play|youtube|यूट्यूब|युट्यूब|गाना|गाणे/],
+  ["WEBSITE",/open|launch|visit|go to|खोलो|ओपन|उघड|चालू करो/],
+  ["SEARCH",/search|google|find|look up|सर्च|खोजो|शोध|गूगल/],
+  ["WEATHER",/weather|temperature|मौसम|हवामान|तापमान/],
+  ["JOKE",/joke|जोक|चुटकुला|विनोद|मजेदार/],
+  ["HELP",/what can you do|your capabilities|help|commands|मदद|मदत|काय करू शकते/],
+  ["IDENTITY",/who are you|your name|aira stands|तुम कौन|आप कौन|तुम्हारा नाम|तू कोण/],
+  ["KNOWLEDGE",/what is|explain|define|meaning|क्या है|समझाओ|समजावून/]
+ ];
+
+ for(const [intent,pattern] of patterns){
+  if(pattern.test(q))return intent;
+ }
+
+ return "GENERAL";
+}
+
+/* ======================================
+   MAIN COMMAND EXECUTION ENGINE
+====================================== */
 
 function executeCommand(raw){
- const q=normalize(raw);
- replyLang=detectLanguage(raw);
 
- if(!q)return response("Please give me a command.","कृपया एक आदेश दीजिए।","कृपया एक आज्ञा द्या.");
+ const q=normalize(raw);
+
+ if(!q){
+  return response(
+   "Please give me a command.",
+   "कृपया एक आदेश दीजिए।",
+   "कृपया एक आज्ञा द्या."
+  );
+ }
+
+ replyLang=userLang==="auto"?detectLanguage(raw):userLang;
+
+ const intent=detectIntent(q);
+ setIntent(intent);
+ lastCommand=raw;
+
+ /* STOP SPEAKING */
 
  if(/^(stop speaking|silence|be quiet|चुप|शांत रहो|गप्प बस)$/.test(q)){
   stopVoice();
   return response("Voice stopped.","आवाज़ बंद कर दी।","आवाज बंद केली.");
  }
 
+ /* STOP LISTENING */
+
  if(/^(stop listening|disable microphone|सुनना बंद करो|ऐकणे बंद कर)$/.test(q)){
   stopListening();
   return response("Microphone listening stopped.","माइक्रोफोन बंद कर दिया।","मायक्रोफोन बंद केला.");
  }
+
+ /* VOICE CONTROL */
 
  if(/^(mute|voice off|आवाज बंद|आवाज़ बंद)$/.test(q)){
   voiceEnabled=false;
@@ -785,35 +1022,60 @@ function executeCommand(raw){
   return response("Voice enabled.","आवाज़ चालू है।","आवाज सुरू आहे.");
  }
 
+ /* LANGUAGE SWITCHING */
+
  if(/speak hindi|switch to hindi|हिंदी में बोल|हिंदी बोलो/.test(q)){
-  setLanguage("hi");replyLang="hi";
+  setLanguage("hi");
+  replyLang="hi";
   return "ठीक है। अब मैं हिंदी में बात करूँगी।";
  }
 
  if(/speak marathi|switch to marathi|मराठीत बोल|मराठी बोल/.test(q)){
-  setLanguage("mr");replyLang="mr";
+  setLanguage("mr");
+  replyLang="mr";
   return "ठीक आहे. आता मी मराठीत बोलेन.";
  }
 
  if(/speak english|switch to english|अंग्रेजी में बोल|इंग्लिश में बोल/.test(q)){
-  setLanguage("en");replyLang="en";
+  setLanguage("en");
+  replyLang="en";
   return "Switching to English. I am ready.";
  }
 
+ /* USER NAME */
+
  if(/what is my name|what's my name|मेरा नाम क्या|माझे नाव काय/.test(q)){
-  return memory.name?
-   response("Your name is "+memory.name+".","आपका नाम "+memory.name+" है।","तुमचे नाव "+memory.name+" आहे."):
-   response("I don't know your name yet. Say: My name is followed by your name.","मुझे आपका नाम अभी नहीं पता। कहिए: मेरा नाम ... है।","मला तुमचे नाव माहीत नाही. म्हणा: माझे नाव ... आहे.");
+  return memory.name
+   ?response(
+    "Your name is "+memory.name+".",
+    "आपका नाम "+memory.name+" है।",
+    "तुमचे नाव "+memory.name+" आहे."
+   )
+   :response(
+    "I don't know your name yet. Say: My name is followed by your name.",
+    "मुझे आपका नाम अभी नहीं पता। कहिए: मेरा नाम ... है।",
+    "मला तुमचे नाव माहीत नाही. म्हणा: माझे नाव ... आहे."
+   );
  }
 
- const nameMatch=raw.match(/(?:my name is|call me)\s+([\p{L}\p{M} ]+)|मेरा नाम\s+([\p{L}\p{M} ]+?)(?: है)?$|माझे नाव\s+([\p{L}\p{M} ]+?)(?: आहे)?$/iu);
+ const nameMatch=raw.match(
+  /(?:my name is|call me)\s+([\p{L}\p{M} ]+)|मेरा नाम\s+([\p{L}\p{M} ]+?)(?: है)?$|माझे नाव\s+([\p{L}\p{M} ]+?)(?: आहे)?$/iu
+ );
+
  if(nameMatch){
   memory.name=(nameMatch[1]||nameMatch[2]||nameMatch[3]).trim();
   saveMemory();
-  return response("Nice to meet you, "+memory.name+". I have saved your name.","आपसे मिलकर खुशी हुई, "+memory.name+"। मैंने आपका नाम सेव कर लिया है।","भेटून आनंद झाला, "+memory.name+". मी तुमचे नाव सेव केले आहे.");
+
+  return response(
+   "Nice to meet you, "+memory.name+". I have saved your name.",
+   "आपसे मिलकर खुशी हुई, "+memory.name+"। मैंने आपका नाम सेव कर लिया है।",
+   "भेटून आनंद झाला, "+memory.name+". मी तुमचे नाव सेव केले आहे."
+  );
  }
 
- if(/^(hello|hi|hey|good morning|good evening|namaste|नमस्ते|नमस्कार|हॅलो|हेलो|हाय)$/.test(q)){
+ /* GREETING */
+
+ if(intent==="GREETING"){
   return response(
    "Hello "+(memory.name||"there")+". I am AIRA. My systems are operational. What would you like to do?",
    "नमस्ते "+(memory.name||"")+"! मैं AIRA हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?",
@@ -821,23 +1083,29 @@ function executeCommand(raw){
   );
  }
 
- if(/who are you|your name|aira stands|तुम कौन|आप कौन|तुम्हारा नाम|आपका नाम|तू कोण|तुम्ही कोण/.test(q)){
+ /* IDENTITY */
+
+ if(intent==="IDENTITY"){
   return response(
-   "I am AIRA, Artificial Intelligence Responsive Assistant . I can process voice commands, perform calculations, manage notes, open websites and assist with everyday digital tasks.",
-   "मैं AIRA हूँ, यानी Artificial Intelligence Responsive Assistant । मैं वॉइस कमांड, गणना, नोट्स और डिजिटल कार्यों में सहायता कर सकती हूँ।",
-   "मी AIRA आहे, म्हणजे Artificial Intelligence Responsive Assistant . मी व्हॉइस कमांड, गणना, नोंदी आणि डिजिटल कामांमध्ये मदत करू शकते."
+   "I am AIRA, Artificial Intelligence Responsive Assistant. I can recognize voice commands, perform calculations, manage notes, open websites and assist with digital tasks.",
+   "मैं AIRA हूँ, यानी Artificial Intelligence Responsive Assistant। मैं वॉइस कमांड, गणना, नोट्स और डिजिटल कार्यों में सहायता कर सकती हूँ।",
+   "मी AIRA आहे, म्हणजे Artificial Intelligence Responsive Assistant. मी व्हॉइस कमांड, गणना, नोंदी आणि डिजिटल कामांमध्ये मदत करू शकते."
   );
  }
 
- if(/what can you do|your capabilities|help|commands|मदद|मदत|क्या कर सकती|काय करू शकते/.test(q)){
+ /* HELP */
+
+ if(intent==="HELP"){
   return response(
-   "AIRA  capabilities:\n1. English, Hindi and Marathi commands.\n2. Voice recognition.\n3. Website navigation.\n4. Mathematical calculations.\n5. Timers and notes.\n6. Web and YouTube searches.\n7. Date and time information.\n8. Basic technology explanations.\n\nTry: Calculate 25 times 4, open YouTube, or save a note Study DBMS.",
-   "मैं अंग्रेज़ी, हिंदी और मराठी में बातचीत, वेबसाइट खोलना, गणना, टाइमर, नोट्स और तकनीकी जानकारी दे सकती हूँ।",
-   "मी इंग्रजी, हिंदी आणि मराठीत संवाद, वेबसाइट उघडणे, गणना, टायमर, नोंदी आणि तांत्रिक माहिती देऊ शकते."
+   "AIRA COMMAND SYSTEM\n\n1. Open websites.\n2. Search Google.\n3. Search YouTube.\n4. Calculate expressions.\n5. Save and read notes.\n6. Set timers.\n7. Tell jokes.\n8. Change language.\n9. Tell date and time.\n10. Remember your name.\n\nYou can speak naturally. For example: Hey AIRA, open YouTube.",
+   "मैं वेबसाइट खोल सकती हूँ, गूगल और यूट्यूब पर खोज सकती हूँ, गणना कर सकती हूँ, नोट्स सेव कर सकती हूँ और टाइमर लगा सकती हूँ।",
+   "मी वेबसाइट उघडू शकते, Google आणि YouTube वर शोध घेऊ शकते, गणना करू शकते, नोंदी सेव करू शकते आणि टायमर लावू शकते."
   );
  }
 
- if(/what time|current time|time now|समय क्या|कितने बजे|वेळ किती|आत्ताची वेळ/.test(q)){
+ /* TIME */
+
+ if(intent==="TIME"){
   return response(
    "The current time is "+new Date().toLocaleTimeString("en-IN"),
    "अभी समय है "+new Date().toLocaleTimeString("hi-IN"),
@@ -845,95 +1113,235 @@ function executeCommand(raw){
   );
  }
 
- if(/today's date|what is the date|current date|आज की तारीख|आजची तारीख|आज कौन सा दिन/.test(q)){
+ /* DATE */
+
+ if(intent==="DATE"){
   return response(
-   "Today is "+new Date().toLocaleDateString("en-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"}),
-   "आज "+new Date().toLocaleDateString("hi-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" है।",
-   "आज "+new Date().toLocaleDateString("mr-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" आहे."
+   "Today is "+new Date().toLocaleDateString("en-IN",{
+    weekday:"long",year:"numeric",month:"long",day:"numeric"
+   }),
+   "आज "+new Date().toLocaleDateString("hi-IN",{
+    weekday:"long",year:"numeric",month:"long",day:"numeric"
+   })+" है।",
+   "आज "+new Date().toLocaleDateString("mr-IN",{
+    weekday:"long",year:"numeric",month:"long",day:"numeric"
+   })+" आहे."
   );
  }
 
- if(/calculate|what is \d|solve|गणना|कितना होगा|किती होईल/.test(q)){
+ /* CALCULATOR */
+
+ if(intent==="CALCULATE"){
+
   let expression=q
    .replace(/calculate|what is|solve|गणना|कितना होगा|किती होईल/g,"")
-   .replace(/multiplied by|times|गुणा|गुणिले|into/g,"*")
-   .replace(/divided by|भागिले|भाग/g,"/")
+   .replace(/multiplied by|multiply by|times|गुणा|गुणिले|into/g,"*")
+   .replace(/divided by|divide by|भागिले|भाग/g,"/")
    .replace(/plus|जोड़|जमा|बेरीज/g,"+")
    .replace(/minus|घटाओ|वजा|उणे/g,"-")
    .replace(/\s/g,"");
 
   if(/^[\d.+\-*/()%]+$/.test(expression)){
    try{
-    return response("The answer is "+calculate(expression)+".","उत्तर है "+calculate(expression)+".","उत्तर आहे "+calculate(expression)+".");
-   }catch(e){
-    return response("I cannot calculate this expression.","यह गणना नहीं हो सकती।","ही गणना करता येत नाही.");
+    const answer=calculate(expression);
+
+    return response(
+     "The answer is "+answer+".",
+     "उत्तर है "+answer+".",
+     "उत्तर आहे "+answer+"."
+    );
+   }catch(error){
+    return response(
+     "I cannot calculate this expression. Please check the numbers.",
+     "यह गणना नहीं हो सकती। कृपया संख्या जाँचें।",
+     "ही गणना करता येत नाही. कृपया संख्या तपासा."
+    );
    }
   }
  }
 
- if(/timer|टाइमर|टायमर/.test(q)){
+ /* TIMER */
+
+ if(intent==="TIMER"){
   const match=q.match(/(\d+(?:\.\d+)?)/);
-  if(!match)return response("Specify a timer duration.","कृपया टाइमर की अवधि बताइए।","कृपया टायमरचा वेळ सांगा.");
-  const unit=/hour|घंटा|तास/.test(q)?"hours":/second|sec|सेकंड|सेकंद/.test(q)?"seconds":"minutes";
+
+  if(!match){
+   return response(
+    "Specify a timer duration.",
+    "कृपया टाइमर की अवधि बताइए।",
+    "कृपया टायमरचा वेळ सांगा."
+   );
+  }
+
+  const unit=/hour|घंटा|तास/.test(q)
+   ?"hours"
+   :/second|sec|सेकंड|सेकंद/.test(q)
+    ?"seconds"
+    :"minutes";
+
   return setTimer(Number(match[1]),unit);
  }
 
- if(/save a note|remember this|note this|नोट सेव|लक्षात ठेव|नोंद कर/.test(q)){
-  const note=raw.replace(/save a note|remember this|note this|नोट सेव|लक्षात ठेव|नोंद कर/ig,"").trim();
-  if(!note)return response("Tell me what you want me to save.","आप क्या सेव करना चाहते हैं?","तुम्हाला काय सेव करायचे आहे?");
-  memory.notes.push({text:note,date:new Date().toLocaleString()});
+ /* SAVE NOTE */
+
+ if(intent==="NOTE_SAVE"){
+  const note=raw.replace(
+   /save a note|remember this|note this|नोट सेव|लक्षात ठेव|नोंद कर/ig,
+   ""
+  ).trim();
+
+  if(!note){
+   return response(
+    "Tell me what you want me to save.",
+    "आप क्या सेव करना चाहते हैं?",
+    "तुम्हाला काय सेव करायचे आहे?"
+   );
+  }
+
+  saveNote(note);
+
+  return response(
+   "Note saved successfully: "+note,
+   "नोट सेव हो गया: "+note,
+   "नोंद सेव झाली: "+note
+  );
+ }
+
+ /* SHOW NOTES */
+
+ if(intent==="NOTE_SHOW")return getNotes();
+
+ /* CLEAR NOTES */
+
+ if(intent==="NOTE_CLEAR"){
+  memory.notes=[];
   saveMemory();
-  return response("Note saved successfully: "+note,"नोट सेव हो गया: "+note,"नोंद सेव झाली: "+note);
+
+  return response(
+   "All saved notes have been cleared.",
+   "सभी सेव किए गए नोट्स हटा दिए गए।",
+   "सर्व सेव केलेल्या नोंदी हटवल्या."
+  );
  }
 
- if(/show my notes|read my notes|मेरे नोट्स दिखाओ|माझ्या नोंदी दाखव/.test(q))return getNotes();
+ /* JOKES */
 
- if(/clear my notes|delete my notes|नोट्स हटाओ|नोंदी हटवा/.test(q)){
-  memory.notes=[];saveMemory();
-  return response("All saved notes have been cleared.","सभी सेव किए गए नोट्स हटा दिए गए।","सर्व सेव केलेल्या नोंदी हटवल्या.");
- }
-
- if(/joke|जोक|चुटकुला|विनोद|मजेदार/.test(q)){
-  const list=JOKES[replyLang];
+ if(intent==="JOKE"){
+  const list=JOKES[replyLang]||JOKES.en;
   return list[Math.floor(Math.random()*list.length)];
  }
 
- if(/weather|temperature|मौसम|हवामान|तापमान/.test(q)){
-  openUrl("https://www.google.com/search?q="+encodeURIComponent(raw),"weather");
-  return response("I have opened a weather search for you.","मैंने मौसम की जानकारी खोल दी है।","मी हवामानाची माहिती उघडली आहे.");
+ /* WEATHER */
+
+ if(intent==="WEATHER"){
+  const query=raw.replace(/weather|temperature|मौसम|हवामान|तापमान/ig,"").trim();
+  searchWeb("weather "+query);
+  return response(
+   "I have opened a weather search for you.",
+   "मैंने मौसम की जानकारी खोल दी है।",
+   "मी हवामानाची माहिती उघडली आहे."
+  );
  }
 
- if(/open|launch|visit|go to|खोलो|ओपन|उघड|चालू करो/.test(q)){
+ /* WEBSITE OPENING */
+
+ if(intent==="WEBSITE"){
   const site=findSite(q);
+
   if(site){
    openUrl(site.url,site.name);
-   return response("Opening "+site.name+".",site.name+" खोल रही हूँ।",site.name+" उघडत आहे.");
+
+   return response(
+    "Opening "+site.name+".",
+    site.name+" खोल रही हूँ।",
+    site.name+" उघडत आहे."
+   );
   }
  }
 
- if(/play|youtube|यूट्यूब|युट्यूब|गाना|गाणे|लावा/.test(q)){
-  const query=raw.replace(/play|youtube|यूट्यूब|युट्यूब|गाना|गाणे|लावा/ig,"").trim();
-  if(!query)return response("What would you like to find on YouTube?","आप यूट्यूब पर क्या खोजना चाहते हैं?","तुम्हाला यूट्यूबवर काय शोधायचे आहे?");
-  openUrl("https://www.youtube.com/results?search_query="+encodeURIComponent(query),"YouTube");
-  return response("Searching YouTube for "+query+".","यूट्यूब पर "+query+" खोज रही हूँ।","यूट्यूबवर "+query+" शोधत आहे.");
+ /* YOUTUBE */
+
+ if(intent==="YOUTUBE"){
+  const query=raw
+   .replace(/hey aira|aira|play|youtube|यूट्यूब|युट्यूब|गाना|गाणे|लावा|पर चलाओ|पर लगाओ/ig,"")
+   .trim();
+
+  if(!query){
+   return response(
+    "What would you like to find on YouTube?",
+    "आप यूट्यूब पर क्या खोजना चाहते हैं?",
+    "तुम्हाला यूट्यूबवर काय शोधायचे आहे?"
+   );
+  }
+
+  searchYouTube(query);
+
+  return response(
+   "Searching YouTube for "+query+".",
+   "यूट्यूब पर "+query+" खोज रही हूँ।",
+   "यूट्यूबवर "+query+" शोधत आहे."
+  );
  }
 
- if(/search|google|find|look up|सर्च|खोजो|शोध|गूगल/.test(q)){
-  const query=raw.replace(/search|google|find|look up|सर्च|खोजो|शोध|गूगल/ig,"").trim();
-  if(!query)return response("What should I search for?","क्या खोजना है?","काय शोधायचे आहे?");
-  openUrl("https://www.google.com/search?q="+encodeURIComponent(query),"Google");
-  return response("Searching the web for "+query+".","वेब पर "+query+" खोज रही हूँ।","वेबवर "+query+" शोधत आहे.");
+ /* WEBSITE FOLLOW-UP */
+
+ if(/^(search for|find|look for|show me|इसके बारे में|याबद्दल शोध|याचा शोध)\s+/i.test(q)){
+  const query=raw.replace(/^(search for|find|look for|show me|इसके बारे में|याबद्दल शोध|याचा शोध)\s+/i,"").trim();
+  searchWeb(query);
+
+  return response(
+   "Searching for "+query+".",
+   query+" खोज रही हूँ।",
+   query+" शोधत आहे."
+  );
  }
+
+ /* SEARCH */
+
+ if(intent==="SEARCH"){
+  const query=raw.replace(
+   /search|google|find|look up|सर्च|खोजो|शोध|गूगल/ig,
+   ""
+  ).trim();
+
+  if(!query){
+   return response(
+    "What should I search for?",
+    "क्या खोजना है?",
+    "काय शोधायचे आहे?"
+   );
+  }
+
+  searchWeb(query);
+
+  return response(
+   "Searching the web for "+query+".",
+   "वेब पर "+query+" खोज रही हूँ।",
+   "वेबवर "+query+" शोधत आहे."
+  );
+ }
+
+ /* KNOWLEDGE */
 
  const knowledge=findKnowledge(q);
  if(knowledge)return knowledge;
 
+ /* GENERAL QUESTIONS */
+
  if(/how are you|कैसे हो|कैसी हो|कसे आहात|कशी आहेस/.test(q)){
-  return response("All my systems are operational. I am ready to assist you.","मेरे सभी सिस्टम ठीक से काम कर रहे हैं।","माझे सर्व सिस्टम व्यवस्थित चालू आहेत.");
+  return response(
+   "All my systems are operational. I am ready to assist you.",
+   "मेरे सभी सिस्टम ठीक से काम कर रहे हैं।",
+   "माझे सर्व सिस्टम व्यवस्थित चालू आहेत."
+  );
  }
 
  if(/thank|धन्यवाद|शुक्रिया|आभार|थँक/.test(q)){
-  return response("You are welcome. What else can I help with?","आपका स्वागत है। आगे क्या मदद चाहिए?","तुमचे स्वागत आहे. आणखी काय मदत हवी?");
+  return response(
+   "You are welcome. What else can I help with?",
+   "आपका स्वागत है। आगे क्या मदद चाहिए?",
+   "तुमचे स्वागत आहे. आणखी काय मदत हवी?"
+  );
  }
 
  if(/who created you|who made you|तुम्हें किसने बनाया|तुला कोणी बनवले/.test(q)){
@@ -944,51 +1352,69 @@ function executeCommand(raw){
   );
  }
 
- const question=/\?|what|who|when|where|why|how|which|explain|define|meaning|क्या|कौन|कब|कहाँ|क्यों|कैसे|काय|कोण|केव्हा|कुठे|अर्थ|समझाओ|समजावून/.test(q);
+ /* UNKNOWN COMMAND */
 
- if(question){
-  openUrl("https://www.google.com/search?q="+encodeURIComponent(raw),"Google");
+ if(/[?]|what|who|when|where|why|how|which|explain|define|meaning|क्या|कौन|कब|कहाँ|क्यों|कैसे|काय|कोण|केव्हा|कुठे|अर्थ|समझाओ|समजावून/.test(q)){
+  searchWeb(raw);
+
   return response(
-   "I do not have a verified local answer, so I opened a web search for you.",
+   "I don't have a verified local answer, so I opened a web search for you.",
    "इस प्रश्न का उत्तर मेरे स्थानीय ज्ञान में उपलब्ध नहीं है। मैंने वेब सर्च खोला है।",
    "या प्रश्नाचे उत्तर माझ्या स्थानिक माहितीत नाही. मी वेब शोध उघडला आहे."
   );
  }
 
  return response(
-  "I need a little more context. Please ask a complete question or say Help.",
-  "मुझे थोड़ा और संदर्भ चाहिए। कृपया पूरा प्रश्न पूछिए या Help कहिए।",
-  "मला थोडी अधिक माहिती हवी आहे. कृपया पूर्ण प्रश्न विचारा किंवा Help म्हणा."
+  "I need a little more context. Please try another command or say Help.",
+  "मुझे थोड़ा और संदर्भ चाहिए। कृपया दूसरा आदेश दें या Help कहें।",
+  "मला थोडी अधिक माहिती हवी आहे. कृपया दुसरी आज्ञा द्या किंवा Help म्हणा."
  );
 }
 
-/* COMMAND HANDLER */
+/* ======================================
+   COMMAND HANDLER
+====================================== */
 
 function handleCommand(command){
- if(!command.trim())return;
+ if(!command||!command.trim())return;
+
  addMessage(command,"me");
+
  commandState.textContent="PROCESSING";
  setStatus("ANALYZING COMMAND...");
 
  try{
   const result=executeCommand(command);
-  addMessage(result,"bot");
-  commandState.textContent="COMPLETED";
-  speak(result,replyLang);
+
+  if(result){
+   addMessage(result,"bot");
+   commandState.textContent="COMPLETED";
+   speak(result,replyLang);
+  }
+
  }catch(error){
   console.error("AIRA error:",error);
-  const message=response("An error occurred. Please try again.","एक त्रुटि हुई। फिर से प्रयास करें।","एक त्रुटी आली. पुन्हा प्रयत्न करा.");
+
+  const message=response(
+   "An error occurred. Please try again.",
+   "एक त्रुटि हुई। फिर से प्रयास करें।",
+   "एक त्रुटी आली. पुन्हा प्रयत्न करा."
+  );
+
   addMessage(message,"bot");
   commandState.textContent="ERROR";
   speak(message,replyLang);
  }
 }
 
-/* WAKE WORD */
+/* ======================================
+   ADVANCED WAKE WORD
+====================================== */
 
 const WAKE=/(?:^|\s)(?:(?:hey|hi|hello|ok|okay|हे|हॅलो|हेलो|ओके|अरे)\s+)?(aira|ayra|aera|eira|aaira|era|ira|आयरा|आइरा|आईरा|ऐरा|एरा|अयरा)(?=\s|$)/i;
 
 function processWakeWord(transcript){
+
  const text=transcript.trim();
  if(!text)return;
 
@@ -1000,9 +1426,11 @@ function processWakeWord(transcript){
  const match=text.match(WAKE);
 
  if(!armed){
+
   if(!match)return;
 
   const command=text.slice(match.index+match[0].length).trim();
+
   addMessage("◈ WAKE WORD DETECTED — AIRA ACTIVATED","bot");
   setStatus("AIRA ACTIVATED");
 
@@ -1010,125 +1438,166 @@ function processWakeWord(transcript){
    handleCommand(command);
   }else{
    armed=true;
+
    clearTimeout(armTimer);
+
    armTimer=setTimeout(()=>{
     armed=false;
     if(shouldListen)setStatus("WAKE WORD ACTIVE");
-   },10000);
+   },12000);
 
-   replyLang=detectLanguage(text);
-   const answer=response("Yes? I am listening.","जी, मैं सुन रही हूँ।","हो, मी ऐकत आहे.");
+   replyLang=userLang==="auto"?detectLanguage(text):userLang;
+
+   const answer=response(
+    "Yes? I am listening.",
+    "जी, मैं सुन रही हूँ।",
+    "हो, मी ऐकत आहे."
+   );
+
    addMessage(answer,"bot");
    speak(answer,replyLang);
   }
+
   return;
  }
 
+ /* Already activated: accept next command */
+
  armed=false;
  clearTimeout(armTimer);
- handleCommand(text);
+
+ const command=text.replace(WAKE,"").trim()||text;
+ handleCommand(command);
 }
 
-/* MICROPHONE ENGINE */
+/* ======================================
+   MICROPHONE ENGINE
+====================================== */
 
 function setListening(value){
  listening=value;
+
  $("mic").classList.toggle("on",value);
  eye.classList.toggle("listen",value);
+
  $("mic").textContent=value?"🔴 LISTENING":"🎤 MIC";
  $("micState").textContent=value?"LISTENING":"STANDBY";
- if(value)setStatus("MICROPHONE ACTIVE — SPEAK NOW");
+
+ if(value)setStatus(wakeMode?"WAKE WORD ACTIVE":"MICROPHONE ACTIVE");
 }
 
 function scheduleRestart(){
  clearTimeout(restartTimer);
+
  if(!shouldListen||speaking||!recognition)return;
 
  restartTimer=setTimeout(()=>{
   if(!shouldListen||speaking||listening||starting)return;
+
   try{
    starting=true;
-   recognition.lang=CODES[activeRecognitionLanguage()];
+   recognition.lang=CODES[getRecognitionLanguage()];
    recognition.start();
-  }catch(e){
+  }catch(error){
    starting=false;
    scheduleRestart();
   }
+
  },700);
 }
 
 function stopListening(){
  shouldListen=false;
  armed=false;
+
  clearTimeout(restartTimer);
  clearTimeout(armTimer);
+
  clearInterim();
 
  if(recognition){
-  try{recognition.stop()}catch(e){}
+  try{recognition.stop()}catch(error){}
  }
 
  setListening(false);
  setStatus("MICROPHONE STOPPED");
+
  $("enableWake").textContent="🎙 ENABLE WAKE WORD";
 }
 
-async function startListening(){
+async function startListening(mode="direct"){
+
  if(!SR){
   setStatus("SPEECH RECOGNITION NOT SUPPORTED");
-  addMessage("Use the latest Google Chrome or Microsoft Edge for microphone recognition.","bot");
+  addMessage("Use the latest Google Chrome or Microsoft Edge for voice recognition.","bot");
   return;
  }
 
  if(!window.isSecureContext){
   setStatus("HTTPS OR LOCALHOST REQUIRED");
-  addMessage("Run this project using VS Code Live Server or localhost. Microphone access requires a secure context.","bot");
+  addMessage("Run this project through VS Code Live Server or localhost. Microphone access requires a secure context.","bot");
   return;
  }
 
- if(shouldListen)return;
- if(micBusy)return;
+ if(shouldListen){
+  if(mode==="wake"){
+   wakeMode=true;
+   $("enableWake").textContent="🟢 WAKE WORD ACTIVE";
+   setStatus("SAY HEY AIRA");
+  }
+  return;
+ }
 
+ if(micBusy)return;
  micBusy=true;
 
  try{
+
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
   stream.getTracks().forEach(track=>track.stop());
 
   stopVoice();
+
   shouldListen=true;
   armed=false;
+  wakeMode=mode==="wake";
 
-  $("enableWake").textContent="🟢 WAKE WORD ACTIVE";
+  $("enableWake").textContent=wakeMode
+   ?"🟢 WAKE WORD ACTIVE"
+   :"🎙 ENABLE WAKE WORD";
 
-  if(!starting&&!listening){
-   starting=true;
-   recognition.lang=CODES[activeRecognitionLanguage()];
-   recognition.start();
-  }
+  starting=true;
+  recognition.lang=CODES[getRecognitionLanguage()];
+  recognition.start();
 
-  setStatus("MICROPHONE READY — SAY HEY AIRA");
+  setStatus(wakeMode?"SAY HEY AIRA":"MICROPHONE READY");
+
  }catch(error){
+
   console.error(error);
   shouldListen=false;
+
   setStatus("MICROPHONE ACCESS ERROR");
+
   addMessage(
    error.name==="NotAllowedError"
-    ?"Microphone permission denied. Click the lock icon near the browser address bar and allow microphone access."
+    ?"Microphone permission denied. Allow microphone access from your browser's address bar."
     :"Unable to access microphone. Check your microphone connection and browser permissions.",
    "bot"
   );
+
  }finally{
   micBusy=false;
  }
 }
 
 if(SR){
+
  recognition=new SR();
  recognition.lang=CODES.en;
  recognition.continuous=true;
  recognition.interimResults=true;
- recognition.maxAlternatives=1;
+ recognition.maxAlternatives=3;
 
  recognition.onstart=()=>{
   starting=false;
@@ -1136,16 +1605,26 @@ if(SR){
  };
 
  recognition.onresult=event=>{
+
   for(let i=event.resultIndex;i<event.results.length;i++){
+
    const result=event.results[i];
    const transcript=result[0].transcript.trim();
 
    if(result.isFinal){
+
     clearInterim();
-    if(!speaking&&shouldListen){
+
+    if(!shouldListen||speaking)continue;
+
+    if(wakeMode){
      processWakeWord(transcript);
+    }else{
+     handleCommand(transcript);
     }
+
    }else{
+
     if(!interimMessage){
      interimMessage=addMessage(transcript,"me interim");
     }else{
@@ -1156,14 +1635,17 @@ if(SR){
  };
 
  recognition.onerror=event=>{
+
   clearInterim();
   starting=false;
 
   if(event.error==="not-allowed"||event.error==="service-not-allowed"){
+
    shouldListen=false;
    setListening(false);
    setStatus("MICROPHONE PERMISSION BLOCKED");
    $("enableWake").textContent="🎙 ENABLE WAKE WORD";
+
    addMessage("Allow microphone access in Chrome or Edge settings.","bot");
    return;
   }
@@ -1189,35 +1671,45 @@ if(SR){
    scheduleRestart();
   }
  };
+
 }else{
+
  $("mic").disabled=true;
  $("enableWake").disabled=true;
  setStatus("USE CHROME OR EDGE");
 }
 
-/* BUTTON EVENTS */
+/* ======================================
+   BUTTON EVENTS
+====================================== */
 
-$("enableWake").addEventListener("click",startListening);
+$("enableWake").addEventListener("click",()=>{
+ startListening("wake");
+});
 
 $("mic").addEventListener("click",()=>{
  if(shouldListen){
   stopListening();
  }else{
-  startListening();
+  startListening("direct");
  }
 });
 
 $("stop").addEventListener("click",()=>{
  stopVoice();
- if(shouldListen){
-  stopListening();
- }
+
+ if(shouldListen)stopListening();
+
  setStatus("VOICE STOPPED");
 });
 
 $("voiceToggle").addEventListener("click",()=>{
  voiceEnabled=!voiceEnabled;
- $("voiceToggle").textContent=voiceEnabled?"🔊 VOICE ON":"🔇 VOICE OFF";
+
+ $("voiceToggle").textContent=voiceEnabled
+  ?"🔊 VOICE ON"
+  :"🔇 VOICE OFF";
+
  if(!voiceEnabled)stopVoice();
 });
 
@@ -1225,58 +1717,82 @@ $("clear").addEventListener("click",()=>{
  log.innerHTML="";
  addMessage("Conversation cleared. AIRA is ready.","bot");
  commandState.textContent="WAITING";
+ setIntent("NONE");
 });
 
 document.querySelectorAll(".lang").forEach(button=>{
  button.addEventListener("click",()=>{
   setLanguage(button.dataset.l);
+
   const messages={
-   auto:"Automatic language mode selected.",
+   auto:"Automatic language mode selected. For reliable recognition, choose English, Hindi or Marathi when speaking.",
    en:"English selected.",
    hi:"हिंदी चुनी गई।",
    mr:"मराठी निवडली."
   };
+
   addMessage(messages[button.dataset.l],"bot");
  });
 });
 
-/* TEXT COMMANDS */
+/* ======================================
+   TEXT COMMANDS
+====================================== */
 
 $("form").addEventListener("submit",event=>{
  event.preventDefault();
+
  const command=input.value.trim();
  input.value="";
+
  if(!command)return;
 
  const match=command.match(WAKE);
+
  if(match&&match.index===0){
+
   const rest=command.slice(match.index+match[0].length).trim();
+
   if(rest){
    handleCommand(rest);
   }else{
-   replyLang=detectLanguage(command);
-   const answer=response("Yes? I am listening.","जी? मैं सुन रही हूँ।","हो? मी ऐकत आहे.");
+   replyLang=userLang==="auto"?detectLanguage(command):userLang;
+
+   const answer=response(
+    "Yes? I am listening.",
+    "जी? मैं सुन रही हूँ।",
+    "हो? मी ऐकत आहे."
+   );
+
    addMessage(command,"me");
    addMessage(answer,"bot");
    speak(answer,replyLang);
   }
+
  }else{
   handleCommand(command);
  }
 });
 
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape")stopVoice();
+ if(event.key==="Escape"){
+  stopVoice();
+  if(shouldListen)stopListening();
+ }
 });
 
-/* PREFERENCES */
+/* ======================================
+   PREFERENCES
+====================================== */
 
 $("rate").addEventListener("input",()=>{
  $("rateValue").textContent=$("rate").value;
 });
+
 $("pitch").addEventListener("input",()=>{
  $("pitchValue").textContent=$("pitch").value;
 });
+
 $("volume").addEventListener("input",()=>{
  $("volumeValue").textContent=Math.round($("volume").value*100)+"%";
 });
@@ -1295,13 +1811,16 @@ $("wakeSetting").addEventListener("change",()=>{
  );
 });
 
-/* SUGGESTIONS */
+/* ======================================
+   SUGGESTED COMMANDS
+====================================== */
 
 const SUGGESTIONS=[
  "Hello AIRA",
  "Who are you?",
  "What can you do?",
  "What time is it?",
+ "What is today's date?",
  "What is artificial intelligence?",
  "Explain machine learning",
  "Calculate 25 times 4",
@@ -1320,13 +1839,20 @@ const SUGGESTIONS=[
 SUGGESTIONS.forEach(command=>{
  const button=document.createElement("button");
  button.textContent=command;
- button.addEventListener("click",()=>handleCommand(command));
+
+ button.addEventListener("click",()=>{
+  handleCommand(command);
+ });
+
  $("chips").appendChild(button);
 });
 
-/* INITIALIZATION */
+/* ======================================
+   INITIALIZATION
+====================================== */
 
 function initializeAIRA(){
+
  $("noteCount").textContent=memory.notes.length;
 
  if(memory.preferences.style){
@@ -1339,15 +1865,19 @@ function initializeAIRA(){
   "◈ AIRA ONLINE\n\n"+
   "Artificial Intelligence Responsive Assistant.\n\n"+
   "Core systems initialized successfully.\n\n"+
-  "I can assist with:\n"+
+  "SMART CAPABILITIES:\n"+
   "• English, Hindi and Marathi commands.\n"+
-  "• Continuous voice recognition.\n"+
+  "• Voice recognition and wake word.\n"+
+  "• Smart command identification.\n"+
+  "• Context-aware search.\n"+
   "• Calculations and knowledge queries.\n"+
-  "• Website navigation and web searches.\n"+
+  "• Website navigation.\n"+
   "• Notes and timers.\n"+
   "• Personalized voice settings.\n\n"+
-  "CLICK MIC for direct voice commands.\n"+
-  "OR click ENABLE WAKE WORD and say HEY AIRA.\n\n"+
+  "DIRECT MODE:\n"+
+  "Click MIC and speak your command.\n\n"+
+  "WAKE MODE:\n"+
+  "Click ENABLE WAKE WORD and say HEY AIRA.\n\n"+
   "नमस्ते! मैं आपकी सहायता के लिए तैयार हूँ।\n"+
   "नमस्कार! मी तुमच्या मदतीसाठी तयार आहे.",
   "bot"
