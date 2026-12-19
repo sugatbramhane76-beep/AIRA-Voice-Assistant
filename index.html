@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#020914">
-<meta name="description" content="AIRA - Intelligent multilingual voice assistant">
+<meta name="description" content="AIRA - Always-on intelligent multilingual voice assistant">
 <title>AIRA | Advanced AI Assistant</title>
 
 <style>
@@ -21,185 +21,434 @@
  --dim:#7197b5;
  --line:rgba(0,190,255,.35);
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
- min-height:100vh;padding:18px;color:var(--text);
+ min-height:100vh;
+ padding:18px;
+ color:var(--text);
  font-family:"Segoe UI","Nirmala UI",Mangal,Arial,sans-serif;
- display:flex;flex-direction:column;align-items:center;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
  background:
  radial-gradient(ellipse at 50% 35%,rgba(0,145,255,.25),transparent 45%),
  linear-gradient(135deg,#01040b,#06172a,#020812);
 }
+
 body:before{
- content:"";position:fixed;inset:0;z-index:-1;
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
  background-image:
  linear-gradient(rgba(0,190,255,.05) 1px,transparent 1px),
  linear-gradient(90deg,rgba(0,190,255,.05) 1px,transparent 1px);
  background-size:40px 40px;
  animation:grid 20s linear infinite;
 }
-@keyframes grid{to{background-position:40px 40px}}
+
+@keyframes grid{
+ to{background-position:40px 40px}
+}
+
 .scanline{
- position:fixed;top:-150px;left:0;width:100%;height:120px;
- pointer-events:none;z-index:10;
+ position:fixed;
+ top:-150px;
+ left:0;
+ width:100%;
+ height:120px;
+ pointer-events:none;
+ z-index:10;
  background:linear-gradient(transparent,rgba(0,220,255,.13),transparent);
  animation:scan 7s linear infinite;
 }
+
 @keyframes scan{to{top:110%}}
-header{text-align:center;width:100%;margin-bottom:18px}
-.brand{color:var(--cyan);font-size:.7rem;letter-spacing:5px;margin:10px}
+
+header{
+ text-align:center;
+ width:100%;
+ margin-bottom:18px;
+}
+
+.brand{
+ color:var(--cyan);
+ font-size:.7rem;
+ letter-spacing:5px;
+ margin:10px;
+}
+
 .reactor{
- width:125px;height:125px;margin:20px auto;border-radius:50%;
- position:relative;display:flex;align-items:center;justify-content:center;
- background:radial-gradient(circle,#fff 0%,#d5fbff 5%,#00eaff 13%,#0784bd 27%,#063b68 43%,#020d20 60%,transparent 70%);
+ width:125px;
+ height:125px;
+ margin:20px auto;
+ border-radius:50%;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:
+ radial-gradient(circle,#fff 0%,#d5fbff 5%,#00eaff 13%,#0784bd 27%,#063b68 43%,#020d20 60%,transparent 70%);
  border:2px solid var(--cyan);
  box-shadow:0 0 15px var(--cyan),0 0 45px rgba(0,190,255,.6);
  animation:glow 3s infinite alternate;
 }
+
 .reactor:before{
- content:"";position:absolute;inset:-12px;border-radius:50%;
+ content:"";
+ position:absolute;
+ inset:-12px;
+ border-radius:50%;
  border:2px solid transparent;
- border-top-color:var(--cyan);border-bottom-color:var(--blue);
+ border-top-color:var(--cyan);
+ border-bottom-color:var(--blue);
  animation:rotate 5s linear infinite;
 }
+
 .reactor:after{
- content:"";position:absolute;inset:-22px;border-radius:50%;
+ content:"";
+ position:absolute;
+ inset:-22px;
+ border-radius:50%;
  border:1px dashed var(--cyan);
  animation:rotate 12s linear infinite reverse;
 }
+
 .core{
- width:30px;height:30px;background:#fff;border-radius:50%;
+ width:30px;
+ height:30px;
+ background:#fff;
+ border-radius:50%;
  box-shadow:0 0 20px #fff,0 0 50px var(--cyan);
 }
+
 @keyframes rotate{to{transform:rotate(360deg)}}
-@keyframes glow{to{filter:brightness(1.5);transform:scale(1.04)}}
+
+@keyframes glow{
+ to{filter:brightness(1.5);transform:scale(1.04)}
+}
+
 .reactor.listen{
  box-shadow:0 0 30px var(--cyan),0 0 90px var(--blue);
 }
+
 .reactor.talk{animation:talk .3s infinite alternate}
+
 @keyframes talk{to{transform:scale(1.1)}}
+
 h1{
- font-family:Impact,Arial,sans-serif;font-size:3.2rem;
- letter-spacing:.45em;padding-left:.45em;
+ font-family:Impact,Arial,sans-serif;
+ font-size:3.2rem;
+ letter-spacing:.45em;
+ padding-left:.45em;
  text-shadow:0 0 12px var(--cyan),0 0 40px var(--blue);
 }
-.subtitle{color:var(--cyan);font-size:.75rem;letter-spacing:4px;margin-top:10px}
+
+.subtitle{
+ color:var(--cyan);
+ font-size:.75rem;
+ letter-spacing:4px;
+ margin-top:10px;
+}
+
 #status{
- color:var(--gold);margin-top:15px;font-size:.8rem;
- letter-spacing:2px;min-height:20px;
+ color:var(--gold);
+ margin-top:15px;
+ font-size:.8rem;
+ letter-spacing:2px;
+ min-height:20px;
 }
+
 .system-info{
- display:flex;justify-content:center;flex-wrap:wrap;
- gap:20px;margin:17px;color:var(--dim);font-size:.7rem;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:20px;
+ margin:17px;
+ color:var(--dim);
+ font-size:.7rem;
 }
-.system-info span:before{content:"● ";color:var(--green)}
+
+.system-info span:before{
+ content:"● ";
+ color:var(--green);
+}
+
 .dashboard{
- width:100%;max-width:1250px;
- display:grid;grid-template-columns:190px minmax(0,1fr) 210px;gap:12px;
+ width:100%;
+ max-width:1250px;
+ display:grid;
+ grid-template-columns:190px minmax(0,1fr) 210px;
+ gap:12px;
 }
+
 .side-panel{
- background:rgba(3,17,34,.8);border:1px solid var(--line);
- padding:15px;border-radius:8px;
+ background:rgba(3,17,34,.8);
+ border:1px solid var(--line);
+ padding:15px;
+ border-radius:8px;
 }
+
 .side-title{
- color:var(--cyan);font-size:.7rem;letter-spacing:2px;
- border-bottom:1px solid var(--line);padding-bottom:12px;
-}
-.hud-item{padding:13px 0;border-bottom:1px solid rgba(0,180,255,.12)}
-.hud-label{color:var(--dim);font-size:.65rem;margin-bottom:7px}
-.hud-value{font-size:.85rem;overflow-wrap:anywhere}
-.active{color:var(--green)}
-.warning{color:var(--gold)}
-.mini-reactor{
- width:85px;height:85px;border:2px solid var(--blue);
- border-radius:50%;margin:25px auto;display:flex;
- align-items:center;justify-content:center;color:var(--cyan);
- font-size:.8rem;letter-spacing:2px;position:relative;
- box-shadow:0 0 20px rgba(0,190,255,.4);
-}
-.mini-reactor:before{
- content:"";position:absolute;inset:8px;
- border:1px dashed var(--cyan);border-radius:50%;
- animation:rotate 8s linear infinite;
-}
-main{
- height:65vh;min-height:480px;display:flex;flex-direction:column;
- min-width:0;background:var(--panel);
- border:1px solid rgba(0,205,255,.5);border-radius:10px;
- overflow:hidden;box-shadow:0 0 30px rgba(0,180,255,.15);
-}
-.panel-header{
- padding:15px;display:flex;justify-content:space-between;
- background:rgba(0,140,220,.1);
+ color:var(--cyan);
+ font-size:.7rem;
+ letter-spacing:2px;
  border-bottom:1px solid var(--line);
- color:var(--cyan);font-size:.72rem;letter-spacing:2px;
+ padding-bottom:12px;
 }
-.online{color:var(--green)}
-#log{
- flex:1;overflow-y:auto;padding:17px;
- display:flex;flex-direction:column;gap:12px;
+
+.hud-item{
+ padding:13px 0;
+ border-bottom:1px solid rgba(0,180,255,.12);
 }
-.msg{
- max-width:90%;padding:12px 15px;border-radius:6px;
- line-height:1.55;font-size:.92rem;white-space:pre-wrap;
+
+.hud-label{
+ color:var(--dim);
+ font-size:.65rem;
+ margin-bottom:7px;
+}
+
+.hud-value{
+ font-size:.85rem;
  overflow-wrap:anywhere;
 }
-.bot{align-self:flex-start;background:rgba(0,130,190,.14);border-left:3px solid var(--cyan)}
-.me{align-self:flex-end;text-align:right;background:rgba(0,100,200,.19);border-right:3px solid var(--blue)}
-.interim{opacity:.55;font-style:italic}
-.chips{
- display:flex;flex-wrap:wrap;gap:7px;padding:11px;
- border-top:1px solid var(--line);max-height:100px;overflow-y:auto;
+
+.active{color:var(--green)}
+.warning{color:var(--gold)}
+
+.mini-reactor{
+ width:85px;
+ height:85px;
+ border:2px solid var(--blue);
+ border-radius:50%;
+ margin:25px auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--cyan);
+ font-size:.8rem;
+ letter-spacing:2px;
+ position:relative;
+ box-shadow:0 0 20px rgba(0,190,255,.4);
 }
+
+.mini-reactor:before{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:1px dashed var(--cyan);
+ border-radius:50%;
+ animation:rotate 8s linear infinite;
+}
+
+main{
+ height:65vh;
+ min-height:480px;
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+ background:var(--panel);
+ border:1px solid rgba(0,205,255,.5);
+ border-radius:10px;
+ overflow:hidden;
+ box-shadow:0 0 30px rgba(0,180,255,.15);
+}
+
+.panel-header{
+ padding:15px;
+ display:flex;
+ justify-content:space-between;
+ background:rgba(0,140,220,.1);
+ border-bottom:1px solid var(--line);
+ color:var(--cyan);
+ font-size:.72rem;
+ letter-spacing:2px;
+}
+
+.online{color:var(--green)}
+
+#log{
+ flex:1;
+ overflow-y:auto;
+ padding:17px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.msg{
+ max-width:90%;
+ padding:12px 15px;
+ border-radius:6px;
+ line-height:1.55;
+ font-size:.92rem;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.bot{
+ align-self:flex-start;
+ background:rgba(0,130,190,.14);
+ border-left:3px solid var(--cyan);
+}
+
+.me{
+ align-self:flex-end;
+ text-align:right;
+ background:rgba(0,100,200,.19);
+ border-right:3px solid var(--blue);
+}
+
+.interim{
+ opacity:.55;
+ font-style:italic;
+}
+
+.chips{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px;
+ padding:11px;
+ border-top:1px solid var(--line);
+ max-height:100px;
+ overflow-y:auto;
+}
+
 button{
- cursor:pointer;padding:10px 14px;border-radius:5px;
+ cursor:pointer;
+ padding:10px 14px;
+ border-radius:5px;
  border:1px solid var(--line);
  background:linear-gradient(135deg,#07507d,#092342);
- color:#fff;font-weight:600;font-family:inherit;transition:.2s;
+ color:#fff;
+ font-weight:600;
+ font-family:inherit;
+ transition:.2s;
 }
-button:hover{border-color:var(--cyan);box-shadow:0 0 15px rgba(0,190,255,.35)}
-button:disabled{opacity:.4;cursor:not-allowed}
-.chips button{font-size:.72rem;padding:7px 10px}
+
+button:hover{
+ border-color:var(--cyan);
+ box-shadow:0 0 15px rgba(0,190,255,.35);
+}
+
+button:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+.chips button{
+ font-size:.72rem;
+ padding:7px 10px;
+}
+
 form{
- display:flex;gap:8px;padding:12px;background:#010817;
+ display:flex;
+ gap:8px;
+ padding:12px;
+ background:#010817;
  border-top:1px solid var(--line);
 }
+
 input,select{
- min-width:0;padding:11px;border-radius:5px;
- border:1px solid var(--line);background:#020a16;
- color:#fff;outline:none;font-family:inherit;
+ min-width:0;
+ padding:11px;
+ border-radius:5px;
+ border:1px solid var(--line);
+ background:#020a16;
+ color:#fff;
+ outline:none;
+ font-family:inherit;
 }
+
 input{flex:1}
-input:focus,select:focus{border-color:var(--cyan)}
-select option{background:#06172a;color:white}
-.send{background:linear-gradient(135deg,#007eb8,#03426c)}
-.mic.on{background:#a30e2b;border-color:var(--red)}
+
+input:focus,select:focus{
+ border-color:var(--cyan);
+}
+
+select option{
+ background:#06172a;
+ color:white;
+}
+
+.send{
+ background:linear-gradient(135deg,#007eb8,#03426c);
+}
+
+.mic.on{
+ background:#a30e2b;
+ border-color:var(--red);
+}
+
 .stop{background:#092038}
+
 .controls{
- display:flex;justify-content:center;flex-wrap:wrap;
- gap:12px;margin:17px 0;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:17px 0;
 }
+
 .controls button{min-width:120px}
-.voice-toggle{border-color:var(--gold);color:var(--gold)}
+
+.voice-toggle{
+ border-color:var(--gold);
+ color:var(--gold);
+}
+
 .clear-btn{border-color:var(--red)}
-.lang.sel{border-color:var(--cyan);background:#087e9b}
+
+.lang.sel{
+ border-color:var(--cyan);
+ background:#087e9b;
+}
+
 .settings{
- width:100%;max-width:850px;
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;margin:10px auto;
+ width:100%;
+ max-width:850px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin:10px auto;
 }
+
 .setting{
- padding:13px;background:rgba(3,17,34,.85);
- border:1px solid var(--line);border-radius:7px;
+ padding:13px;
+ background:rgba(3,17,34,.85);
+ border:1px solid var(--line);
+ border-radius:7px;
 }
-.setting label{display:block;color:var(--cyan);font-size:.7rem;margin-bottom:9px}
+
+.setting label{
+ display:block;
+ color:var(--cyan);
+ font-size:.7rem;
+ margin-bottom:9px;
+}
+
 .setting select,.setting input{width:100%}
-.setting input[type=range]{accent-color:var(--cyan);padding:0}
-.footer{text-align:center;color:#668da9;font-size:.68rem;letter-spacing:3px;margin:16px}
+
+.setting input[type=range]{
+ accent-color:var(--cyan);
+ padding:0;
+}
+
+.footer{
+ text-align:center;
+ color:#668da9;
+ font-size:.68rem;
+ letter-spacing:3px;
+ margin:16px;
+}
+
 @media(max-width:950px){
  .dashboard{grid-template-columns:1fr}
  .side-panel{display:none}
 }
+
 @media(max-width:600px){
  body{padding:10px}
  h1{font-size:2.2rem}
@@ -216,18 +465,28 @@ select option{background:#06172a;color:white}
 </head>
 
 <body>
+
 <div class="scanline"></div>
 
 <header>
  <p class="brand">AIRA TECHNOLOGY • INTELLIGENT SYSTEMS</p>
- <div class="reactor" id="eye"><div class="core"></div></div>
+
+ <div class="reactor" id="eye">
+  <div class="core"></div>
+ </div>
+
  <h1>AIRA</h1>
- <p class="subtitle">ARTIFICIAL INTELLIGENCE RESPONSIVE ASSISTANT</p>
+
+ <p class="subtitle">
+ ARTIFICIAL INTELLIGENCE RESPONSIVE ASSISTANT
+ </p>
+
  <p id="status">SYSTEM INITIALIZING...</p>
+
  <div class="system-info">
   <span>CORE ONLINE</span>
   <span>ENGLISH • हिंदी • मराठी</span>
-  <span>AUTO WAKE ENGINE</span>
+  <span>ALWAYS-ON WAKE ENGINE</span>
   <span>HUD ACTIVE</span>
  </div>
 </header>
@@ -236,40 +495,99 @@ select option{background:#06172a;color:white}
 
 <aside class="side-panel">
  <p class="side-title">◈ SYSTEM MONITOR</p>
- <div class="hud-item"><p class="hud-label">AI CORE</p><p class="hud-value active">OPERATIONAL</p></div>
- <div class="hud-item"><p class="hud-label">VOICE ENGINE</p><p class="hud-value" id="voiceState">READY</p></div>
- <div class="hud-item"><p class="hud-label">MICROPHONE</p><p class="hud-value" id="micState">INITIALIZING</p></div>
- <div class="hud-item"><p class="hud-label">WAKE ENGINE</p><p class="hud-value active" id="wakeState">AUTO START</p></div>
- <div class="hud-item"><p class="hud-label">LANGUAGE</p><p class="hud-value active" id="langState">AUTO</p></div>
- <div class="hud-item"><p class="hud-label">MEMORY</p><p class="hud-value active">LOCAL STORAGE</p></div>
+
+ <div class="hud-item">
+  <p class="hud-label">AI CORE</p>
+  <p class="hud-value active">OPERATIONAL</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">VOICE ENGINE</p>
+  <p class="hud-value" id="voiceState">READY</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">MICROPHONE</p>
+  <p class="hud-value" id="micState">INITIALIZING</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">WAKE ENGINE</p>
+  <p class="hud-value active" id="wakeState">AUTO START</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">LANGUAGE</p>
+  <p class="hud-value active" id="langState">AUTO</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">MEMORY</p>
+  <p class="hud-value active">LOCAL STORAGE</p>
+ </div>
+
  <div class="mini-reactor">AIRA</div>
 </aside>
 
 <main>
+
  <div class="panel-header">
   <span>◈ AIRA COMMAND CENTRE</span>
   <span class="online" id="onlineState">● INITIALIZING</span>
  </div>
+
  <div id="log" aria-live="polite"></div>
+
  <div class="chips" id="chips"></div>
+
  <form id="form">
   <button type="button" class="mic" id="mic">🎤 MIC</button>
   <input id="input" placeholder="Speak or type a command..." autocomplete="off">
   <button type="submit" class="send">SEND</button>
   <button type="button" class="stop" id="stop">STOP</button>
  </form>
+
 </main>
 
 <aside class="side-panel">
  <p class="side-title">◈ SYSTEM DETAILS</p>
- <div class="hud-item"><p class="hud-label">CURRENT TIME</p><p class="hud-value" id="clock">--</p></div>
- <div class="hud-item"><p class="hud-label">CURRENT DATE</p><p class="hud-value" id="date">--</p></div>
- <div class="hud-item"><p class="hud-label">AI MODE</p><p class="hud-value active">AUTO WAKE MODE</p></div>
- <div class="hud-item"><p class="hud-label">COMMAND STATUS</p><p class="hud-value warning" id="commandState">WAITING</p></div>
- <div class="hud-item"><p class="hud-label">WAKE PHRASE</p><p class="hud-value active">HEY AIRA<br>हे आयरा</p></div>
- <div class="hud-item"><p class="hud-label">NOTES SAVED</p><p class="hud-value" id="noteCount">0</p></div>
- <div class="hud-item"><p class="hud-label">LAST INTENT</p><p class="hud-value" id="intentState">NONE</p></div>
+
+ <div class="hud-item">
+  <p class="hud-label">CURRENT TIME</p>
+  <p class="hud-value" id="clock">--</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">CURRENT DATE</p>
+  <p class="hud-value" id="date">--</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">AI MODE</p>
+  <p class="hud-value active">ALWAYS-ON MODE</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">COMMAND STATUS</p>
+  <p class="hud-value warning" id="commandState">WAITING</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">WAKE PHRASE</p>
+  <p class="hud-value active">HEY AIRA<br>हे आयरा</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">NOTES SAVED</p>
+  <p class="hud-value" id="noteCount">0</p>
+ </div>
+
+ <div class="hud-item">
+  <p class="hud-label">LAST INTENT</p>
+  <p class="hud-value" id="intentState">NONE</p>
+ </div>
 </aside>
+
 </div>
 
 <div class="controls">
@@ -285,22 +603,29 @@ select option{background:#06172a;color:white}
 </div>
 
 <div class="settings">
+
  <div class="setting">
   <label>◈ VOICE SELECTION</label>
-  <select id="voiceSelect"><option value="auto">Automatic best voice</option></select>
+  <select id="voiceSelect">
+   <option value="auto">Automatic best voice</option>
+  </select>
  </div>
+
  <div class="setting">
   <label>◈ SPEECH SPEED: <span id="rateValue">0.95</span></label>
   <input id="rate" type="range" min=".65" max="1.4" step=".05" value=".95">
  </div>
+
  <div class="setting">
   <label>◈ VOICE PITCH: <span id="pitchValue">1.10</span></label>
   <input id="pitch" type="range" min=".7" max="1.5" step=".05" value="1.1">
  </div>
+
  <div class="setting">
   <label>◈ VOLUME: <span id="volumeValue">100%</span></label>
   <input id="volume" type="range" min="0" max="1" step=".05" value="1">
  </div>
+
  <div class="setting">
   <label>◈ RESPONSE STYLE</label>
   <select id="responseStyle">
@@ -309,13 +634,7 @@ select option{background:#06172a;color:white}
    <option value="detailed">Detailed responses</option>
   </select>
  </div>
- <div class="setting">
-  <label>◈ WAKE WORD</label>
-  <select id="wakeSetting">
-   <option value="aira">Hey AIRA enabled</option>
-   <option value="none">Wake word disabled</option>
-  </select>
- </div>
+
 </div>
 
 <p class="footer">AIRA • INTELLIGENT VOICE ASSISTANT</p>
@@ -334,7 +653,8 @@ const input = $("input");
 const eye = $("eye");
 const commandState = $("commandState");
 
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const SR = window.SpeechRecognition ||
+           window.webkitSpeechRecognition;
 
 const CODES = {
  en:"en-IN",
@@ -351,32 +671,36 @@ const LANG_NAMES = {
 
 let userLang = "auto";
 let replyLang = "en";
+
 let voiceEnabled = true;
 let speaking = false;
 let listening = false;
 let shouldListen = false;
-let wakeMode = true;
 let armed = false;
 let starting = false;
 let recognition = null;
 let voices = [];
 let interimMessage = null;
+
 let restartTimer = null;
 let armTimer = null;
 let currentTimer = null;
+
 let micBusy = false;
 let restartAttempts = 0;
 let lastIntent = "NONE";
 let lastQuery = "";
 let lastCommand = "";
+let recognitionBlocked = false;
 
 const STORAGE = {
  get(key,fallback=null){
   try{
-   const value = localStorage.getItem("aira_"+key);
-   return value === null ? fallback : JSON.parse(value);
+   const value=localStorage.getItem("aira_"+key);
+   return value===null?fallback:JSON.parse(value);
   }catch(e){return fallback}
  },
+
  set(key,value){
   try{
    localStorage.setItem("aira_"+key,JSON.stringify(value));
@@ -391,27 +715,27 @@ let memory = {
 };
 
 function setStatus(text){
- $("status").textContent = text;
+ $("status").textContent=text;
 }
 
 function setIntent(text){
- lastIntent = text.toUpperCase();
- $("intentState").textContent = lastIntent;
+ lastIntent=text.toUpperCase();
+ $("intentState").textContent=lastIntent;
 }
 
 function addMessage(message,type="bot"){
- const el = document.createElement("div");
- el.className = "msg "+type;
- el.textContent = String(message);
+ const el=document.createElement("div");
+ el.className="msg "+type;
+ el.textContent=String(message);
  log.appendChild(el);
- log.scrollTop = log.scrollHeight;
+ log.scrollTop=log.scrollHeight;
  return el;
 }
 
 function clearInterim(){
  if(interimMessage){
   interimMessage.remove();
-  interimMessage = null;
+  interimMessage=null;
  }
 }
 
@@ -420,11 +744,17 @@ function clearInterim(){
 ========================================= */
 
 function updateClock(){
- const now = new Date();
- $("clock").textContent = now.toLocaleTimeString("en-IN");
- $("date").textContent = now.toLocaleDateString("en-IN",{
-  day:"2-digit",month:"short",year:"numeric"
- });
+ const now=new Date();
+
+ $("clock").textContent=
+  now.toLocaleTimeString("en-IN");
+
+ $("date").textContent=
+  now.toLocaleDateString("en-IN",{
+   day:"2-digit",
+   month:"short",
+   year:"numeric"
+  });
 }
 
 updateClock();
@@ -437,53 +767,61 @@ setInterval(updateClock,1000);
 function loadVoices(){
  if(!window.speechSynthesis)return;
 
- voices = speechSynthesis.getVoices();
- const select = $("voiceSelect");
- const previous = select.value;
+ voices=speechSynthesis.getVoices();
 
- select.innerHTML = '<option value="auto">Automatic best voice</option>';
+ const select=$("voiceSelect");
+ const previous=select.value;
+
+ select.innerHTML=
+  '<option value="auto">Automatic best voice</option>';
 
  voices.forEach((voice,index)=>{
-  const option = document.createElement("option");
-  option.value = String(index);
-  option.textContent = voice.name+" ("+voice.lang+")";
+  const option=document.createElement("option");
+
+  option.value=String(index);
+  option.textContent=voice.name+" ("+voice.lang+")";
+
   select.appendChild(option);
  });
 
  if([...select.options].some(o=>o.value===previous)){
-  select.value = previous;
+  select.value=previous;
  }
 }
 
 if(window.speechSynthesis){
  loadVoices();
- speechSynthesis.onvoiceschanged = loadVoices;
+ speechSynthesis.onvoiceschanged=loadVoices;
 }
 
 function chooseVoice(lang){
- const selected = $("voiceSelect").value;
+ const selected=$("voiceSelect").value;
 
- if(selected !== "auto" && voices[Number(selected)]){
+ if(selected!=="auto" && voices[Number(selected)]){
   return voices[Number(selected)];
  }
 
- const prefixes = {
+ const prefixes={
   en:["en-IN","en-GB","en-US","en"],
   hi:["hi-IN","hi"],
   mr:["mr-IN","mr","hi-IN","hi"]
- }[lang] || ["en-IN","en"];
+ }[lang]||["en-IN","en"];
 
  for(const prefix of prefixes){
-  const matching = voices.filter(v=>
-   v.lang.toLowerCase().replace("_","-").startsWith(prefix.toLowerCase())
+
+  const matching=voices.filter(v=>
+   v.lang.toLowerCase()
+    .replace("_","-")
+    .startsWith(prefix.toLowerCase())
   );
 
   if(matching.length){
    return matching.find(v=>
     /heera|neerja|zira|samantha|female|veena|google/i.test(v.name)
-   ) || matching[0];
+   )||matching[0];
   }
  }
+
  return null;
 }
 
@@ -491,44 +829,62 @@ function stopVoice(){
  if(window.speechSynthesis){
   speechSynthesis.cancel();
  }
- speaking = false;
+
+ speaking=false;
+
  eye.classList.remove("talk");
- $("voiceState").textContent = "READY";
+
+ $("voiceState").textContent="READY";
 }
 
 function speak(message,lang=replyLang){
- if(!voiceEnabled || !window.speechSynthesis)return;
+ if(!voiceEnabled || !window.speechSynthesis){
+  if(shouldListen)scheduleRestart();
+  return;
+ }
 
  stopVoice();
 
- if(shouldListen && recognition){
-  try{recognition.stop()}catch(e){}
+ if(recognition && listening){
+  try{
+   recognition.stop();
+  }catch(e){}
  }
 
- const utterance = new SpeechSynthesisUtterance(String(message));
- const selected = chooseVoice(lang);
+ const utterance=new SpeechSynthesisUtterance(
+  String(message)
+ );
 
- utterance.lang = selected ? selected.lang : CODES[lang] || "en-IN";
+ const selected=chooseVoice(lang);
 
- if(selected)utterance.voice = selected;
+ utterance.lang=selected
+  ?selected.lang
+  :CODES[lang]||"en-IN";
 
- utterance.rate = Number($("rate").value);
- utterance.pitch = Number($("pitch").value);
- utterance.volume = Number($("volume").value);
+ if(selected)utterance.voice=selected;
 
- utterance.onstart = ()=>{
-  speaking = true;
-  $("voiceState").textContent = "SPEAKING";
+ utterance.rate=Number($("rate").value);
+ utterance.pitch=Number($("pitch").value);
+ utterance.volume=Number($("volume").value);
+
+ utterance.onstart=()=>{
+  speaking=true;
+
+  $("voiceState").textContent="SPEAKING";
+
   eye.classList.add("talk");
+
   setStatus("AIRA SPEAKING...");
  };
 
- utterance.onend = finish;
- utterance.onerror = finish;
+ utterance.onend=finish;
+ utterance.onerror=finish;
 
  function finish(){
-  speaking = false;
-  $("voiceState").textContent = "READY";
+  speaking=false;
+
+  $("voiceState").textContent="READY";
+
   eye.classList.remove("talk");
 
   if(shouldListen){
@@ -544,10 +900,13 @@ function speak(message,lang=replyLang){
 ========================================= */
 
 function detectLanguage(text){
+
  if(/[\u0900-\u097F]/.test(text)){
+
   if(/आहे|आहात|आहेस|काय|मला|कोण|किती|मध्ये|तुम्ही|करा|सांग|उघडा|माझे|झाले|नाही|होते|करतो|करते|माझ्या|तुमचा/.test(text)){
    return "mr";
   }
+
   return "hi";
  }
 
@@ -563,27 +922,33 @@ function detectLanguage(text){
 }
 
 function setLanguage(lang){
- userLang = lang;
+ userLang=lang;
 
  document.querySelectorAll(".lang").forEach(button=>{
-  button.classList.toggle("sel",button.dataset.l===lang);
+  button.classList.toggle(
+   "sel",
+   button.dataset.l===lang
+  );
  });
 
- $("langState").textContent = LANG_NAMES[lang];
+ $("langState").textContent=LANG_NAMES[lang];
 
- if(recognition && shouldListen){
-  try{recognition.stop()}catch(e){}
+ if(recognition && shouldListen && !speaking){
+  try{
+   recognition.stop();
+  }catch(e){}
  }
 }
 
 function response(en,hi,mr){
- const messages = {en,hi,mr};
- let result = messages[replyLang] || en;
+ const messages={en,hi,mr};
 
- const style = $("responseStyle").value;
+ let result=messages[replyLang]||en;
 
- if(style === "short" && replyLang === "en"){
-  result = result.split(/[.!?]/)[0]+".";
+ const style=$("responseStyle").value;
+
+ if(style==="short" && replyLang==="en"){
+  result=result.split(/[.!?]/)[0]+".";
  }
 
  return result;
@@ -591,7 +956,9 @@ function response(en,hi,mr){
 
 function normalize(text){
  return text.toLowerCase()
-  .replace(/[०-९]/g,d=>"०१२३४५६७८९".indexOf(d))
+  .replace(/[०-९]/g,d=>
+   "०१२३४५६७८९".indexOf(d)
+  )
   .replace(/[^\p{L}\p{M}\p{N}\s+\-*/%().?]/gu," ")
   .replace(/\s+/g," ")
   .trim();
@@ -601,7 +968,7 @@ function normalize(text){
    WEBSITE DATABASE
 ========================================= */
 
-const SITES = {
+const SITES={
  youtube:"https://www.youtube.com",
  whatsapp:"https://web.whatsapp.com",
  instagram:"https://www.instagram.com",
@@ -635,7 +1002,7 @@ const SITES = {
  coursera:"https://coursera.org"
 };
 
-const ALIASES = {
+const ALIASES={
  youtube:["यूट्यूब","युट्यूब","youtube"],
  whatsapp:["व्हाट्सएप","व्हॉट्सअॅप"],
  instagram:["इंस्टाग्राम","इन्स्टाग्राम"],
@@ -650,10 +1017,13 @@ const ALIASES = {
 };
 
 function findSite(q){
- const compact = q.replace(/\s/g,"");
+ const compact=q.replace(/\s/g,"");
 
  for(const [name,url] of Object.entries(SITES)){
-  if(compact.includes(name))return {name,url};
+
+  if(compact.includes(name)){
+   return {name,url};
+  }
 
   if((ALIASES[name]||[]).some(alias=>
    compact.includes(alias.replace(/\s/g,""))
@@ -661,35 +1031,41 @@ function findSite(q){
    return {name,url};
   }
  }
+
  return null;
 }
 
 function openUrl(url,label){
- const win = window.open(url,"_blank");
+ const win=window.open(url,"_blank");
 
  if(!win){
-  addMessage("Popup blocked. Open this URL:\n"+url,"bot");
+  addMessage(
+   "Popup blocked. Open this URL:\n"+url,
+   "bot"
+  );
  }
 
  setStatus("OPENING "+label.toUpperCase());
 }
 
 function searchWeb(query){
- lastQuery = query;
+ lastQuery=query;
  setIntent("WEB SEARCH");
 
  openUrl(
-  "https://www.google.com/search?q="+encodeURIComponent(query),
+  "https://www.google.com/search?q="+
+  encodeURIComponent(query),
   "Google search"
  );
 }
 
 function searchYouTube(query){
- lastQuery = query;
+ lastQuery=query;
  setIntent("YOUTUBE SEARCH");
 
  openUrl(
-  "https://www.youtube.com/results?search_query="+encodeURIComponent(query),
+  "https://www.youtube.com/results?search_query="+
+  encodeURIComponent(query),
   "YouTube"
  );
 }
@@ -699,39 +1075,48 @@ function searchYouTube(query){
 ========================================= */
 
 function calculate(expression){
- const tokens = expression.match(/\d+(?:\.\d+)?|[()+\-*/%]/g);
+
+ const tokens=expression.match(
+  /\d+(?:\.\d+)?|[()+\-*/%]/g
+ );
 
  if(!tokens || tokens.join("")!==expression.replace(/\s/g,"")){
   throw Error("Invalid expression");
  }
 
- let position = 0;
+ let position=0;
 
  function primary(){
-  const token = tokens[position++];
+  const token=tokens[position++];
 
   if(token==="("){
-   const value = addition();
-   if(tokens[position++]!==")")throw Error("Bracket error");
+   const value=addition();
+
+   if(tokens[position++]!==")"){
+    throw Error("Bracket error");
+   }
+
    return value;
   }
 
   if(token==="+")return primary();
   if(token==="-")return -primary();
 
-  if(!token || !/^\d/.test(token))throw Error("Invalid number");
+  if(!token || !/^\d/.test(token)){
+   throw Error("Invalid number");
+  }
 
   return Number(token);
  }
 
  function multiplication(){
-  let value = primary();
+  let value=primary();
 
   while(["*","/","%"].includes(tokens[position])){
-   const operator = tokens[position++];
-   const right = primary();
+   const operator=tokens[position++];
+   const right=primary();
 
-   if((operator==="/" || operator==="%") && right===0){
+   if((operator==="/"||operator==="%")&&right===0){
     throw Error("Division by zero");
    }
 
@@ -739,22 +1124,24 @@ function calculate(expression){
    if(operator==="/")value/=right;
    if(operator==="%")value%=right;
   }
+
   return value;
  }
 
  function addition(){
-  let value = multiplication();
+  let value=multiplication();
 
-  while(tokens[position]==="+" || tokens[position]==="-"){
-   const operator = tokens[position++];
-   const right = multiplication();
-   value = operator==="+" ? value+right : value-right;
+  while(tokens[position]==="+"||tokens[position]==="-"){
+   const operator=tokens[position++];
+   const right=multiplication();
+
+   value=operator==="+"?value+right:value-right;
   }
 
   return value;
  }
 
- const result = addition();
+ const result=addition();
 
  if(position!==tokens.length || !Number.isFinite(result)){
   throw Error("Invalid calculation");
@@ -771,7 +1158,8 @@ function saveMemory(){
  STORAGE.set("name",memory.name);
  STORAGE.set("notes",memory.notes);
  STORAGE.set("preferences",memory.preferences);
- $("noteCount").textContent = memory.notes.length;
+
+ $("noteCount").textContent=memory.notes.length;
 }
 
 function saveNote(note){
@@ -784,6 +1172,7 @@ function saveNote(note){
 }
 
 function getNotes(){
+
  if(!memory.notes.length){
   return response(
    "You have no saved notes.",
@@ -802,13 +1191,14 @@ function getNotes(){
 ========================================= */
 
 function setTimer(amount,unit){
- const multipliers = {
+
+ const multipliers={
   seconds:1000,
   minutes:60000,
   hours:3600000
  };
 
- if(!Number.isFinite(amount) || amount<=0 || amount>1440){
+ if(!Number.isFinite(amount)||amount<=0||amount>1440){
   return response(
    "Please choose a valid timer duration.",
    "कृपया सही टाइमर अवधि चुनें।",
@@ -818,21 +1208,25 @@ function setTimer(amount,unit){
 
  clearTimeout(currentTimer);
 
- currentTimer = setTimeout(()=>{
-  const message = response(
+ currentTimer=setTimeout(()=>{
+
+  const message=response(
    "Your timer is complete.",
    "आपका टाइमर पूरा हो गया है।",
    "तुमचा टायमर पूर्ण झाला आहे."
   );
 
   addMessage("⏰ "+message,"bot");
+
   speak(message,replyLang);
 
-  if("Notification" in window && Notification.permission==="granted"){
+  if("Notification" in window &&
+     Notification.permission==="granted"){
    new Notification("AIRA TIMER",{body:message});
   }
 
-  currentTimer = null;
+  currentTimer=null;
+
  },amount*multipliers[unit]);
 
  return response(
@@ -846,7 +1240,7 @@ function setTimer(amount,unit){
    KNOWLEDGE DATABASE
 ========================================= */
 
-const KNOWLEDGE = [
+const KNOWLEDGE=[
  {
   keys:["artificial intelligence","what is ai","ai meaning"],
   en:"Artificial Intelligence is a field of computer science that develops systems capable of learning, reasoning, recognizing patterns and understanding language.",
@@ -910,18 +1304,18 @@ const KNOWLEDGE = [
 ];
 
 function findKnowledge(q){
- const item = KNOWLEDGE.find(entry=>
+ const item=KNOWLEDGE.find(entry=>
   entry.keys.some(key=>q.includes(key))
  );
 
- return item ? item[replyLang] : null;
+ return item?item[replyLang]:null;
 }
 
 /* =========================================
    JOKES
 ========================================= */
 
-const JOKES = {
+const JOKES={
  en:[
   "Why did the computer go to the doctor? Because it had a virus.",
   "My processor is fast, but your Wi-Fi is testing my patience.",
@@ -942,7 +1336,8 @@ const JOKES = {
 ========================================= */
 
 function detectIntent(q){
- const patterns = [
+
+ const patterns=[
   ["GREETING",/^(hello|hi|hey|good morning|good evening|namaste|नमस्ते|नमस्कार|हॅलो|हेलो|हाय)$/],
   ["TIME",/what time|current time|time now|समय क्या|कितने बजे|वेळ किती|आत्ताची वेळ/],
   ["DATE",/today.?s date|what is the date|current date|आज की तारीख|आजची तारीख|आज कौन सा दिन/],
@@ -973,7 +1368,8 @@ function detectIntent(q){
 ========================================= */
 
 function executeCommand(raw){
- const q = normalize(raw);
+
+ const q=normalize(raw);
 
  if(!q){
   return response(
@@ -983,73 +1379,104 @@ function executeCommand(raw){
   );
  }
 
- replyLang = userLang==="auto" ? detectLanguage(raw) : userLang;
+ replyLang=userLang==="auto"
+  ?detectLanguage(raw)
+  :userLang;
 
- const intent = detectIntent(q);
+ const intent=detectIntent(q);
+
  setIntent(intent);
- lastCommand = raw;
+ lastCommand=raw;
 
  if(/^(stop speaking|silence|be quiet|चुप|शांत रहो|गप्प बस)$/.test(q)){
   stopVoice();
-  return response("Voice stopped.","आवाज़ बंद कर दी।","आवाज बंद केली.");
+
+  return response(
+   "Voice stopped.",
+   "आवाज़ बंद कर दी।",
+   "आवाज बंद केली."
+  );
  }
 
  if(/^(stop listening|disable microphone|सुनना बंद करो|ऐकणे बंद कर)$/.test(q)){
   stopListening();
-  return response("Microphone listening stopped.","माइक्रोफोन बंद कर दिया।","मायक्रोफोन बंद केला.");
+
+  return response(
+   "Microphone listening stopped.",
+   "माइक्रोफोन बंद कर दिया।",
+   "मायक्रोफोन बंद केला."
+  );
  }
 
  if(/^(mute|voice off|आवाज बंद|आवाज़ बंद)$/.test(q)){
-  voiceEnabled = false;
+  voiceEnabled=false;
   stopVoice();
-  $("voiceToggle").textContent = "🔇 VOICE OFF";
-  return response("Voice disabled.","आवाज़ बंद है।","आवाज बंद आहे.");
+
+  $("voiceToggle").textContent="🔇 VOICE OFF";
+
+  return response(
+   "Voice disabled.",
+   "आवाज़ बंद है।",
+   "आवाज बंद आहे."
+  );
  }
 
  if(/^(unmute|voice on|आवाज चालू|आवाज़ चालू)$/.test(q)){
-  voiceEnabled = true;
-  $("voiceToggle").textContent = "🔊 VOICE ON";
-  return response("Voice enabled.","आवाज़ चालू है।","आवाज सुरू आहे.");
+  voiceEnabled=true;
+
+  $("voiceToggle").textContent="🔊 VOICE ON";
+
+  return response(
+   "Voice enabled.",
+   "आवाज़ चालू है।",
+   "आवाज सुरू आहे."
+  );
  }
 
  if(/speak hindi|switch to hindi|हिंदी में बोल|हिंदी बोलो/.test(q)){
   setLanguage("hi");
-  replyLang = "hi";
+  replyLang="hi";
+
   return "ठीक है। अब मैं हिंदी में बात करूँगी।";
  }
 
  if(/speak marathi|switch to marathi|मराठीत बोल|मराठी बोल/.test(q)){
   setLanguage("mr");
-  replyLang = "mr";
+  replyLang="mr";
+
   return "ठीक आहे. आता मी मराठीत बोलेन.";
  }
 
  if(/speak english|switch to english|अंग्रेजी में बोल|इंग्लिश में बोल/.test(q)){
   setLanguage("en");
-  replyLang = "en";
+  replyLang="en";
+
   return "Switching to English. I am ready.";
  }
 
  if(/what is my name|what's my name|मेरा नाम क्या|माझे नाव काय/.test(q)){
   return memory.name
-   ? response(
-      "Your name is "+memory.name+".",
-      "आपका नाम "+memory.name+" है।",
-      "तुमचे नाव "+memory.name+" आहे."
-     )
-   : response(
-      "I don't know your name yet. Say: My name is followed by your name.",
-      "मुझे आपका नाम अभी नहीं पता। कहिए: मेरा नाम ... है।",
-      "मला तुमचे नाव माहीत नाही. म्हणा: माझे नाव ... आहे."
-     );
+   ?response(
+     "Your name is "+memory.name+".",
+     "आपका नाम "+memory.name+" है।",
+     "तुमचे नाव "+memory.name+" आहे."
+    )
+   :response(
+     "I don't know your name yet. Say: My name is followed by your name.",
+     "मुझे आपका नाम अभी नहीं पता। कहिए: मेरा नाम ... है।",
+     "मला तुमचे नाव माहीत नाही. म्हणा: माझे नाव ... आहे."
+    );
  }
 
- const nameMatch = raw.match(
+ const nameMatch=raw.match(
   /(?:my name is|call me)\s+([\p{L}\p{M} ]+)|मेरा नाम\s+([\p{L}\p{M} ]+?)(?: है)?$|माझे नाव\s+([\p{L}\p{M} ]+?)(?: आहे)?$/iu
  );
 
  if(nameMatch){
-  memory.name = (nameMatch[1]||nameMatch[2]||nameMatch[3]).trim();
+  memory.name=(
+   nameMatch[1]||nameMatch[2]||nameMatch[3]
+  ).trim();
+
   saveMemory();
 
   return response(
@@ -1106,7 +1533,8 @@ function executeCommand(raw){
  }
 
  if(intent==="CALCULATE"){
-  let expression = q
+
+  let expression=q
    .replace(/calculate|what is|solve|गणना|कितना होगा|किती होईल/g,"")
    .replace(/multiplied by|multiply by|times|गुणा|गुणिले|into/g,"*")
    .replace(/divided by|divide by|भागिले|भाग/g,"/")
@@ -1116,7 +1544,8 @@ function executeCommand(raw){
 
   if(/^[\d.+\-*/()%]+$/.test(expression)){
    try{
-    const answer = calculate(expression);
+    const answer=calculate(expression);
+
     return response(
      "The answer is "+answer+".",
      "उत्तर है "+answer+".",
@@ -1133,7 +1562,7 @@ function executeCommand(raw){
  }
 
  if(intent==="TIMER"){
-  const match = q.match(/(\d+(?:\.\d+)?)/);
+  const match=q.match(/(\d+(?:\.\d+)?)/);
 
   if(!match){
    return response(
@@ -1143,17 +1572,17 @@ function executeCommand(raw){
    );
   }
 
-  const unit = /hour|घंटा|तास/.test(q)
-   ? "hours"
-   : /second|sec|सेकंड|सेकंद/.test(q)
-    ? "seconds"
-    : "minutes";
+  const unit=/hour|घंटा|तास/.test(q)
+   ?"hours"
+   :/second|sec|सेकंड|सेकंद/.test(q)
+    ?"seconds"
+    :"minutes";
 
   return setTimer(Number(match[1]),unit);
  }
 
  if(intent==="NOTE_SAVE"){
-  const note = raw.replace(
+  const note=raw.replace(
    /save a note|remember this|note this|नोट सेव|लक्षात ठेव|नोंद कर/ig,
    ""
   ).trim();
@@ -1178,7 +1607,7 @@ function executeCommand(raw){
  if(intent==="NOTE_SHOW")return getNotes();
 
  if(intent==="NOTE_CLEAR"){
-  memory.notes = [];
+  memory.notes=[];
   saveMemory();
 
   return response(
@@ -1189,12 +1618,17 @@ function executeCommand(raw){
  }
 
  if(intent==="JOKE"){
-  const list = JOKES[replyLang] || JOKES.en;
+  const list=JOKES[replyLang]||JOKES.en;
+
   return list[Math.floor(Math.random()*list.length)];
  }
 
  if(intent==="WEATHER"){
-  const query = raw.replace(/weather|temperature|मौसम|हवामान|तापमान/ig,"").trim();
+  const query=raw.replace(
+   /weather|temperature|मौसम|हवामान|तापमान/ig,
+   ""
+  ).trim();
+
   searchWeb("weather "+query);
 
   return response(
@@ -1205,7 +1639,7 @@ function executeCommand(raw){
  }
 
  if(intent==="WEBSITE"){
-  const site = findSite(q);
+  const site=findSite(q);
 
   if(site){
    openUrl(site.url,site.name);
@@ -1219,9 +1653,10 @@ function executeCommand(raw){
  }
 
  if(intent==="YOUTUBE"){
-  const query = raw
-   .replace(/hey aira|aira|play|youtube|यूट्यूब|युट्यूब|गाना|गाणे|लावा|पर चलाओ|पर लगाओ/ig,"")
-   .trim();
+  const query=raw.replace(
+   /hey aira|aira|play|youtube|यूट्यूब|युट्यूब|गाना|गाणे|लावा|पर चलाओ|पर लगाओ/ig,
+   ""
+  ).trim();
 
   if(!query){
    return response(
@@ -1241,7 +1676,10 @@ function executeCommand(raw){
  }
 
  if(/^(search for|find|look for|show me|इसके बारे में|याबद्दल शोध|याचा शोध)\s+/i.test(q)){
-  const query = raw.replace(/^(search for|find|look for|show me|इसके बारे में|याबद्दल शोध|याचा शोध)\s+/i,"").trim();
+  const query=raw.replace(
+   /^(search for|find|look for|show me|इसके बारे में|याबद्दल शोध|याचा शोध)\s+/i,
+   ""
+  ).trim();
 
   searchWeb(query);
 
@@ -1253,7 +1691,7 @@ function executeCommand(raw){
  }
 
  if(intent==="SEARCH"){
-  const query = raw.replace(
+  const query=raw.replace(
    /search|google|find|look up|सर्च|खोजो|शोध|गूगल/ig,
    ""
   ).trim();
@@ -1275,7 +1713,8 @@ function executeCommand(raw){
   );
  }
 
- const knowledge = findKnowledge(q);
+ const knowledge=findKnowledge(q);
+
  if(knowledge)return knowledge;
 
  if(/how are you|कैसे हो|कैसी हो|कसे आहात|कशी आहेस/.test(q)){
@@ -1324,146 +1763,230 @@ function executeCommand(raw){
 ========================================= */
 
 function handleCommand(command){
- if(!command || !command.trim())return;
+
+ if(!command||!command.trim())return;
 
  addMessage(command,"me");
 
- commandState.textContent = "PROCESSING";
+ commandState.textContent="PROCESSING";
  setStatus("ANALYZING COMMAND...");
 
  try{
-  const result = executeCommand(command);
+
+  const result=executeCommand(command);
 
   if(result){
    addMessage(result,"bot");
-   commandState.textContent = "COMPLETED";
+
+   commandState.textContent="COMPLETED";
+
    speak(result,replyLang);
   }
 
  }catch(error){
+
   console.error("AIRA error:",error);
 
-  const message = response(
+  const message=response(
    "An error occurred. Please try again.",
    "एक त्रुटि हुई। फिर से प्रयास करें।",
    "एक त्रुटी आली. पुन्हा प्रयत्न करा."
   );
 
   addMessage(message,"bot");
-  commandState.textContent = "ERROR";
+
+  commandState.textContent="ERROR";
+
   speak(message,replyLang);
  }
 }
 
 /* =========================================
-   AUTOMATIC WAKE WORD ENGINE
+   PERMANENT WAKE WORD ENGINE
 ========================================= */
 
-const WAKE = /(?:^|\s)(?:(?:hey|hi|hello|ok|okay|हे|हॅलो|हेलो|ओके|अरे)\s+)?(aira|ayra|aera|eira|aaira|era|ira|आयरा|आइरा|आईरा|ऐरा|एरा|अयरा)(?=\s|$)/i;
+/*
+  Wake phrase is ALWAYS enabled.
+
+  No wake-word button.
+  No wake-word dropdown.
+  No manual wake activation.
+
+  AIRA recognizes the wake phrase and
+  processes the command immediately.
+
+  Supported examples:
+  Hey AIRA, open YouTube.
+  Hey AIRA, what time is it?
+  हे आयरा, यूट्यूब खोलो।
+  हे आयरा, मला वेळ सांग.
+*/
+
+const WAKE=/(?:^|\s)(?:(?:hey|hi|hello|ok|okay|हे|हॅलो|हेलो|ओके|अरे)\s+)?(aira|ayra|aera|eira|aaira|era|ira|आयरा|आइरा|आईरा|ऐरा|एरा|अयरा)(?=\s|$)/i;
 
 function processWakeWord(transcript){
- const text = transcript.trim();
+
+ const text=transcript.trim();
+
  if(!text)return;
 
- if($("wakeSetting").value==="none"){
-  handleCommand(text);
+ const match=text.match(WAKE);
+
+ if(!match){
+
+  if(armed){
+   armed=false;
+   clearTimeout(armTimer);
+  }
+
   return;
  }
 
- const match = text.match(WAKE);
+ const command=text.slice(
+  match.index+match[0].length
+ ).trim();
 
+ // Wake phrase detected.
  if(!armed){
-  if(!match)return;
 
-  const command = text.slice(match.index+match[0].length).trim();
+  addMessage(
+   "◈ WAKE WORD DETECTED — AIRA ACTIVATED",
+   "bot"
+  );
 
-  addMessage("◈ WAKE WORD DETECTED — AIRA ACTIVATED","bot");
   setStatus("AIRA ACTIVATED");
 
   if(command){
+
+   // Example: Hey AIRA, open YouTube.
    handleCommand(command);
+
   }else{
-   armed = true;
+
+   // Wake phrase alone.
+   armed=true;
 
    clearTimeout(armTimer);
 
-   armTimer = setTimeout(()=>{
-    armed = false;
-    if(shouldListen)setStatus("SAY HEY AIRA");
+   armTimer=setTimeout(()=>{
+    armed=false;
+
+    if(shouldListen){
+     setStatus("WAITING FOR HEY AIRA...");
+    }
    },12000);
 
-   replyLang = userLang==="auto" ? detectLanguage(text) : userLang;
+   replyLang=userLang==="auto"
+    ?detectLanguage(text)
+    :userLang;
 
-   const answer = response(
+   const answer=response(
     "Yes? I am listening.",
     "जी, मैं सुन रही हूँ।",
     "हो, मी ऐकत आहे."
    );
 
    addMessage(answer,"bot");
+
    speak(answer,replyLang);
   }
 
   return;
  }
 
- // AIRA has already been activated.
- // The next spoken sentence is treated as a command.
-
- armed = false;
- clearTimeout(armTimer);
-
- handleCommand(text);
-}
-
-/* =========================================
-   MICROPHONE ENGINE
-========================================= */
-
-function setListening(value){
- listening = value;
-
- $("mic").classList.toggle("on",value);
- eye.classList.toggle("listen",value);
-
- $("mic").textContent = value ? "🔴 LISTENING" : "🎤 MIC";
- $("micState").textContent = value ? "LISTENING" : "STANDBY";
-
- $("onlineState").textContent = value ? "● LISTENING" : "● READY";
-
- if(value && !speaking){
-  setStatus(armed ? "AIRA ACTIVATED — SPEAK NOW" : "SAY HEY AIRA");
+ // A repeated wake phrase can reactivate AIRA.
+ if(command){
+  armed=false;
+  clearTimeout(armTimer);
+  handleCommand(command);
  }
 }
 
+/* =========================================
+   MICROPHONE STATUS
+========================================= */
+
+function setListening(value){
+
+ listening=value;
+
+ $("mic").classList.toggle("on",value);
+
+ eye.classList.toggle("listen",value);
+
+ $("mic").textContent=value
+  ?"🔴 LISTENING"
+  :"🎤 MIC";
+
+ $("micState").textContent=value
+  ?"LISTENING"
+  :"STANDBY";
+
+ $("onlineState").textContent=value
+  ?"● LISTENING"
+  :"● READY";
+
+ if(value&&!speaking){
+  setStatus(
+   armed
+    ?"AIRA ACTIVATED — SPEAK NOW"
+    :"ALWAYS LISTENING — SAY HEY AIRA"
+  );
+ }
+}
+
+/* =========================================
+   RECOGNITION RESTART ENGINE
+========================================= */
+
 function scheduleRestart(){
+
  clearTimeout(restartTimer);
 
- if(!shouldListen || speaking || !recognition)return;
+ if(!shouldListen||speaking||!recognition){
+  return;
+ }
 
- restartTimer = setTimeout(()=>{
-  if(!shouldListen || speaking || listening || starting)return;
+ restartTimer=setTimeout(()=>{
+
+  if(!shouldListen||speaking||listening||starting){
+   return;
+  }
 
   try{
-   starting = true;
-   recognition.lang = CODES[userLang==="auto" ? "en" : userLang];
+
+   starting=true;
+
+   recognition.lang=CODES[
+    userLang==="auto"?"en":userLang
+   ];
+
    recognition.start();
+
   }catch(error){
-   starting = false;
+
+   starting=false;
+
    restartAttempts++;
 
-   if(restartAttempts < 5){
+   if(restartAttempts<10){
     scheduleRestart();
    }else{
     setStatus("VOICE ENGINE RESTART FAILED");
    }
   }
- },1000);
+
+ },1200);
 }
 
+/* =========================================
+   STOP LISTENING
+========================================= */
+
 function stopListening(){
- shouldListen = false;
- armed = false;
+
+ shouldListen=false;
+ armed=false;
 
  clearTimeout(restartTimer);
  clearTimeout(armTimer);
@@ -1471,144 +1994,208 @@ function stopListening(){
  clearInterim();
 
  if(recognition){
-  try{recognition.stop()}catch(error){}
+  try{
+   recognition.stop();
+  }catch(error){}
  }
 
  setListening(false);
+
+ $("wakeState").textContent="STOPPED";
+
  setStatus("MICROPHONE STOPPED");
- $("wakeState").textContent = "STOPPED";
 }
 
+/* =========================================
+   AUTOMATIC MICROPHONE INITIALIZATION
+========================================= */
+
 async function startListening(){
+
  if(!SR){
   setStatus("SPEECH RECOGNITION NOT SUPPORTED");
-  addMessage("Use the latest Google Chrome or Microsoft Edge for voice recognition.","bot");
-  $("wakeState").textContent = "UNSUPPORTED";
+
+  addMessage(
+   "Use the latest Google Chrome or Microsoft Edge for voice recognition.",
+   "bot"
+  );
+
+  $("wakeState").textContent="UNSUPPORTED";
+
   return;
  }
 
  if(!window.isSecureContext){
   setStatus("HTTPS OR LOCALHOST REQUIRED");
-  addMessage("Run this project through VS Code Live Server or localhost. Microphone access requires a secure context.","bot");
+
+  addMessage(
+   "Run this project through VS Code Live Server or localhost. Microphone access requires a secure context.",
+   "bot"
+  );
+
   return;
  }
 
- if(shouldListen || micBusy)return;
+ if(shouldListen||micBusy||recognitionBlocked){
+  return;
+ }
 
- micBusy = true;
+ micBusy=true;
 
  try{
+
   setStatus("REQUESTING MICROPHONE ACCESS...");
 
-  const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+  const stream=await navigator.mediaDevices.getUserMedia({
+   audio:{
+    echoCancellation:true,
+    noiseSuppression:true,
+    autoGainControl:true
+   }
+  });
 
-  // Permission has been granted. Web Speech API manages
-  // its own audio input after this permission check.
   stream.getTracks().forEach(track=>track.stop());
 
   stopVoice();
 
-  shouldListen = true;
-  armed = false;
-  restartAttempts = 0;
-  wakeMode = true;
+  shouldListen=true;
+  armed=false;
+  restartAttempts=0;
 
-  $("wakeState").textContent = "ACTIVE";
-  $("micState").textContent = "STARTING";
-  $("onlineState").textContent = "● STARTING";
+  $("wakeState").textContent="ACTIVE";
+  $("micState").textContent="STARTING";
+  $("onlineState").textContent="● STARTING";
 
-  starting = true;
-  recognition.lang = CODES[userLang==="auto" ? "en" : userLang];
+  starting=true;
+
+  recognition.lang=CODES[
+   userLang==="auto"?"en":userLang
+  ];
+
   recognition.start();
 
   setStatus("AUTOMATIC WAKE ENGINE STARTING...");
 
  }catch(error){
-  console.error(error);
-  shouldListen = false;
 
-  $("wakeState").textContent = "PERMISSION REQUIRED";
+  console.error("Microphone error:",error);
+
+  shouldListen=false;
+
+  $("wakeState").textContent="PERMISSION REQUIRED";
+
   setStatus("MICROPHONE ACCESS ERROR");
 
   addMessage(
    error.name==="NotAllowedError"
-    ? "Microphone permission denied. Allow microphone access from your browser's address bar, then reload AIRA."
-    : "Unable to access microphone. Check your microphone connection and browser permissions.",
+    ?"Microphone permission denied. Allow microphone access in Chrome or Edge site settings and reload AIRA."
+    :"Unable to access microphone. Check your microphone connection and browser permissions.",
    "bot"
   );
 
  }finally{
-  micBusy = false;
+
+  micBusy=false;
  }
 }
 
 /* =========================================
-   SPEECH RECOGNITION
+   SPEECH RECOGNITION ENGINE
 ========================================= */
 
 if(SR){
 
- recognition = new SR();
- recognition.lang = CODES.en;
- recognition.continuous = true;
- recognition.interimResults = true;
- recognition.maxAlternatives = 3;
+ recognition=new SR();
 
- recognition.onstart = ()=>{
-  starting = false;
-  restartAttempts = 0;
+ recognition.lang=CODES.en;
+ recognition.continuous=true;
+ recognition.interimResults=true;
+ recognition.maxAlternatives=3;
+
+ recognition.onstart=()=>{
+
+  starting=false;
+  restartAttempts=0;
+
   setListening(true);
-  $("wakeState").textContent = "ACTIVE";
+
+  $("wakeState").textContent="ACTIVE";
  };
 
- recognition.onresult = event=>{
+ recognition.onresult=event=>{
 
-  for(let i=event.resultIndex;i<event.results.length;i++){
+  for(
+   let i=event.resultIndex;
+   i<event.results.length;
+   i++
+  ){
 
-   const result = event.results[i];
-   const transcript = result[0].transcript.trim();
+   const result=event.results[i];
+
+   const transcript=result[0].transcript.trim();
 
    if(result.isFinal){
 
     clearInterim();
 
-    if(!shouldListen || speaking)continue;
+    if(!shouldListen||speaking)continue;
 
-    if(wakeMode){
-     processWakeWord(transcript);
-    }else{
-     handleCommand(transcript);
-    }
+    processWakeWord(transcript);
 
    }else{
 
     if(!interimMessage){
-     interimMessage = addMessage(transcript,"me interim");
+     interimMessage=addMessage(
+      transcript,
+      "me interim"
+     );
     }else{
-     interimMessage.textContent = transcript;
+     interimMessage.textContent=transcript;
     }
    }
   }
  };
 
- recognition.onerror = event=>{
-  clearInterim();
-  starting = false;
+ recognition.onerror=event=>{
 
-  if(event.error==="not-allowed" || event.error==="service-not-allowed"){
-   shouldListen = false;
+  clearInterim();
+
+  starting=false;
+
+  console.warn("Speech recognition:",event.error);
+
+  if(
+   event.error==="not-allowed"||
+   event.error==="service-not-allowed"
+  ){
+
+   shouldListen=false;
+   recognitionBlocked=true;
+
    setListening(false);
+
    setStatus("MICROPHONE PERMISSION BLOCKED");
-   $("wakeState").textContent = "PERMISSION BLOCKED";
-   addMessage("Allow microphone access in Chrome or Edge settings, then reload AIRA.","bot");
+
+   $("wakeState").textContent="PERMISSION BLOCKED";
+
+   addMessage(
+    "Allow microphone access in Chrome or Edge settings, then reload AIRA.",
+    "bot"
+   );
+
    return;
   }
 
   if(event.error==="audio-capture"){
-   shouldListen = false;
+
+   shouldListen=false;
+
    setListening(false);
+
    setStatus("NO MICROPHONE FOUND");
-   $("wakeState").textContent = "NO MICROPHONE";
+
+   $("wakeState").textContent="NO MICROPHONE";
+
    return;
   }
 
@@ -1621,19 +2208,25 @@ if(SR){
   }
  };
 
- recognition.onend = ()=>{
-  starting = false;
+ recognition.onend=()=>{
+
+  starting=false;
+
   clearInterim();
+
   setListening(false);
 
-  if(shouldListen && !speaking){
+  if(shouldListen&&!speaking){
    scheduleRestart();
   }
  };
 
 }else{
- $("mic").disabled = true;
- $("wakeState").textContent = "UNSUPPORTED";
+
+ $("mic").disabled=true;
+
+ $("wakeState").textContent="UNSUPPORTED";
+
  setStatus("USE CHROME OR EDGE");
 }
 
@@ -1642,14 +2235,21 @@ if(SR){
 ========================================= */
 
 $("mic").addEventListener("click",()=>{
+
  if(shouldListen){
+
   stopListening();
+
  }else{
+
+  recognitionBlocked=false;
+
   startListening();
  }
 });
 
 $("stop").addEventListener("click",()=>{
+
  stopVoice();
 
  if(shouldListen){
@@ -1660,34 +2260,53 @@ $("stop").addEventListener("click",()=>{
 });
 
 $("voiceToggle").addEventListener("click",()=>{
- voiceEnabled = !voiceEnabled;
 
- $("voiceToggle").textContent = voiceEnabled
-  ? "🔊 VOICE ON"
-  : "🔇 VOICE OFF";
+ voiceEnabled=!voiceEnabled;
 
- if(!voiceEnabled)stopVoice();
+ $("voiceToggle").textContent=voiceEnabled
+  ?"🔊 VOICE ON"
+  :"🔇 VOICE OFF";
+
+ if(!voiceEnabled){
+  stopVoice();
+ }
 });
 
 $("clear").addEventListener("click",()=>{
- log.innerHTML = "";
- addMessage("Conversation cleared. AIRA is ready.","bot");
- commandState.textContent = "WAITING";
+
+ log.innerHTML="";
+
+ addMessage(
+  "Conversation cleared. AIRA is ready.",
+  "bot"
+ );
+
+ commandState.textContent="WAITING";
+
  setIntent("NONE");
 });
 
+/* =========================================
+   LANGUAGE BUTTONS
+========================================= */
+
 document.querySelectorAll(".lang").forEach(button=>{
+
  button.addEventListener("click",()=>{
+
   setLanguage(button.dataset.l);
 
-  const messages = {
-   auto:"Automatic language mode selected. Choose a language manually if recognition is inaccurate.",
+  const messages={
+   auto:"Automatic language mode selected.",
    en:"English selected.",
    hi:"हिंदी चुनी गई।",
    mr:"मराठी निवडली."
   };
 
-  addMessage(messages[button.dataset.l],"bot");
+  addMessage(
+   messages[button.dataset.l],
+   "bot"
+  );
  });
 });
 
@@ -1696,25 +2315,34 @@ document.querySelectorAll(".lang").forEach(button=>{
 ========================================= */
 
 $("form").addEventListener("submit",event=>{
+
  event.preventDefault();
 
- const command = input.value.trim();
- input.value = "";
+ const command=input.value.trim();
+
+ input.value="";
 
  if(!command)return;
 
- const match = command.match(WAKE);
+ const match=command.match(WAKE);
 
- if(match && match.index===0){
+ if(match&&match.index===0){
 
-  const rest = command.slice(match.index+match[0].length).trim();
+  const rest=command.slice(
+   match.index+match[0].length
+  ).trim();
 
   if(rest){
-   handleCommand(rest);
-  }else{
-   replyLang = userLang==="auto" ? detectLanguage(command) : userLang;
 
-   const answer = response(
+   handleCommand(rest);
+
+  }else{
+
+   replyLang=userLang==="auto"
+    ?detectLanguage(command)
+    :userLang;
+
+   const answer=response(
     "Yes? I am listening.",
     "जी? मैं सुन रही हूँ।",
     "हो? मी ऐकत आहे."
@@ -1722,61 +2350,61 @@ $("form").addEventListener("submit",event=>{
 
    addMessage(command,"me");
    addMessage(answer,"bot");
+
    speak(answer,replyLang);
   }
 
  }else{
+
   handleCommand(command);
  }
 });
 
+/* =========================================
+   KEYBOARD SHORTCUT
+========================================= */
+
 document.addEventListener("keydown",event=>{
+
  if(event.key==="Escape"){
+
   stopVoice();
-  if(shouldListen)stopListening();
+
+  if(shouldListen){
+   stopListening();
+  }
  }
 });
 
 /* =========================================
-   PREFERENCES
+   VOICE PREFERENCES
 ========================================= */
 
 $("rate").addEventListener("input",()=>{
- $("rateValue").textContent = $("rate").value;
+ $("rateValue").textContent=$("rate").value;
 });
 
 $("pitch").addEventListener("input",()=>{
- $("pitchValue").textContent = $("pitch").value;
+ $("pitchValue").textContent=$("pitch").value;
 });
 
 $("volume").addEventListener("input",()=>{
- $("volumeValue").textContent = Math.round($("volume").value*100)+"%";
+ $("volumeValue").textContent=
+  Math.round($("volume").value*100)+"%";
 });
 
 $("responseStyle").addEventListener("change",()=>{
- memory.preferences.style = $("responseStyle").value;
+
+ memory.preferences.style=$("responseStyle").value;
+
  saveMemory();
-});
-
-$("wakeSetting").addEventListener("change",()=>{
- const enabled = $("wakeSetting").value==="aira";
-
- if(!enabled){
-  armed = false;
-  clearTimeout(armTimer);
-  $("wakeState").textContent = "DISABLED";
-  addMessage("Wake word disabled. Voice commands will be processed directly.","bot");
- }else{
-  $("wakeState").textContent = "ACTIVE";
-  addMessage("Wake word enabled. Say Hey AIRA to activate.","bot");
- }
 });
 
 /* =========================================
    SUGGESTED COMMANDS
 ========================================= */
 
-const SUGGESTIONS = [
+const SUGGESTIONS=[
  "Hello AIRA",
  "Who are you?",
  "What can you do?",
@@ -1798,8 +2426,10 @@ const SUGGESTIONS = [
 ];
 
 SUGGESTIONS.forEach(command=>{
- const button = document.createElement("button");
- button.textContent = command;
+
+ const button=document.createElement("button");
+
+ button.textContent=command;
 
  button.addEventListener("click",()=>{
   handleCommand(command);
@@ -1814,10 +2444,10 @@ SUGGESTIONS.forEach(command=>{
 
 function initializeAIRA(){
 
- $("noteCount").textContent = memory.notes.length;
+ $("noteCount").textContent=memory.notes.length;
 
  if(memory.preferences.style){
-  $("responseStyle").value = memory.preferences.style;
+  $("responseStyle").value=memory.preferences.style;
  }
 
  loadVoices();
@@ -1828,15 +2458,15 @@ function initializeAIRA(){
   "Core systems initialized successfully.\n\n"+
   "SMART CAPABILITIES:\n"+
   "• English, Hindi and Marathi commands.\n"+
-  "• Automatic wake-word engine.\n"+
+  "• Permanent automatic wake-word engine.\n"+
   "• Context-aware command identification.\n"+
   "• Google and YouTube search.\n"+
   "• Calculations and knowledge queries.\n"+
   "• Website navigation.\n"+
   "• Notes and timers.\n"+
   "• Personalized voice settings.\n\n"+
-  "AUTOMATIC WAKE MODE:\n"+
-  "AIRA will request microphone permission and start its wake-word engine automatically.\n\n"+
+  "WAKE WORD SYSTEM:\n"+
+  "No wake-word button or enable setting is required.\n\n"+
   "Say: HEY AIRA.\n"+
   "Then give your command.\n\n"+
   "नमस्ते! मैं आपकी सहायता के लिए तैयार हूँ।\n"+
@@ -1844,18 +2474,35 @@ function initializeAIRA(){
   "bot"
  );
 
- setStatus("AIRA — INITIALIZING AUTOMATIC WAKE ENGINE");
+ setStatus("AIRA INITIALIZING AUTOMATIC WAKE ENGINE");
 
- $("onlineState").textContent = "● INITIALIZING";
+ $("onlineState").textContent="● INITIALIZING";
 
- // Automatically initialize microphone access.
- // No wake-word enable button or manual activation needed.
+ // Automatic microphone initialization.
+ // The user does not need to activate a wake-word button.
+
  if(SR){
+
   setTimeout(()=>{
+
    startListening();
+
   },1200);
+
+ }else{
+
+  setStatus("SPEECH RECOGNITION NOT SUPPORTED");
+
+  addMessage(
+   "Please open AIRA using Google Chrome or Microsoft Edge.",
+   "bot"
+  );
  }
 }
+
+/* =========================================
+   START AIRA
+========================================= */
 
 initializeAIRA();
 
