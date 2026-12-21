@@ -24,7 +24,7 @@ mongoose.connect(process.env.MONGO_URI)
 // Server status
 app.get("/", (req, res) => {
     res.json({
-        message: "AIRA 2.0 Backend Running",
+        message: "AIRA  Backend Running",
         database: mongoose.connection.readyState === 1
             ? "Connected"
             : "Disconnected"
